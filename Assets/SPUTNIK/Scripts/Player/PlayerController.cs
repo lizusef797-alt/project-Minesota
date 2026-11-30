@@ -26,6 +26,12 @@ namespace Sputnik
         public float strideLength = 0.72f;                    // metres per step
         public float bobVertical = 0.026f, bobLateral = 0.016f, bobRoll = 0.45f, bobNod = 0.35f;
         public AudioSource footAudio;
+        [Header("Running")]
+        public float runSpeed = 3.3f;                         // indoor jog, m/s (forward only)
+        public float runStride = 1.05f;                       // metres per step while running
+        public float runBobScale = 1.7f;                      // head bob amplitude multiplier at full run
+        public float runFovKick = 6f;                         // extra degrees of FOV at full run
+        public float runStepVolume = 1.4f;
         [Header("Seated look limits")]
         public float seatedYawLimit = 75f, seatedPitchUp = 40f, seatedPitchDown = 55f;
 
@@ -36,16 +42,20 @@ namespace Sputnik
         float stepPhase, bobWeight; int lastStep;
         AudioClip[] steps;
         bool busy;
+        float baseFov = -1f, runBlend; bool runHintShown;
 
         public bool Busy => busy;
         public Vector3 EyePosition => cam.transform.position;
         public float BobWeight => bobWeight;
         public float Speed => planarVel.magnitude;
         public int StepCount => lastStep;
+        public float RunBlend => runBlend;
+        public bool Running => runBlend > 0.5f;
 
         void Awake()
         {
             cc = GetComponent<CharacterController>();
+            if (cam) baseFov = cam.fieldOfView;
             cc.height = 1.8f; cc.radius = 0.3f; cc.center = new Vector3(0, 0.9f, 0);
             cc.stepOffset = 0.3f; cc.slopeLimit = 50f; cc.skinWidth = 0.02f;
             if (!footAudio)
@@ -112,7 +122,14 @@ namespace Sputnik
 
             var mv = mc ? mc.Move : Vector2.zero;
             if (mv.sqrMagnitude > 1f) mv.Normalize();
-            float speed = walkSpeed * (mv.y < -0.2f ? backwardFactor : 1f);
+            // run only forward-ish; strafing and backing up stay at walking pace
+            bool wantRun = mc && mc.Run && mv.y > 0.3f;
+            float speed = wantRun ? runSpeed : walkSpeed * (mv.y < -0.2f ? backwardFactor : 1f);
+            if (!runHintShown && mc && mv.sqrMagnitude > 0.04f)
+            {
+                runHintShown = true;
+                mc.Toast(Application.isMobilePlatform ? "Бег · отведите стик до упора вперёд" : "Бег · удерживайте Shift", 3f);
+            }
             var target = Quaternion.Euler(0, yaw, 0) * new Vector3(mv.x, 0, mv.y) * speed;
             float rate = (target.sqrMagnitude >= planarVel.sqrMagnitude ? acceleration : deceleration) * walkSpeed;
             planarVel = Vector3.MoveTowards(planarVel, target, rate * dt);
@@ -128,7 +145,10 @@ namespace Sputnik
             // head bob: vertical dip at every foot strike, lateral sway once per stride
             float k = Mathf.Clamp01(actual / walkSpeed);
             bobWeight = Mathf.MoveTowards(bobWeight, cc.isGrounded ? k : 0f, dt * 3f);
-            if (actual > 0.05f) stepPhase += actual * dt / strideLength * Mathf.PI;
+            float rk = runSpeed > walkSpeed ? Mathf.Clamp01((actual - walkSpeed) / (runSpeed - walkSpeed)) : 0f;
+            runBlend = Mathf.MoveTowards(runBlend, cc.isGrounded ? rk : 0f, dt * 4f);
+            float stride = Mathf.Lerp(strideLength, runStride, runBlend);
+            if (actual > 0.05f) stepPhase += actual * dt / stride * Mathf.PI;
             int step = Mathf.FloorToInt(stepPhase / Mathf.PI);
             if (step != lastStep) { lastStep = step; if (bobWeight > 0.3f) Footstep(); }
 
@@ -136,21 +156,22 @@ namespace Sputnik
             float roll = 0f, nod = 0f;
             if (headBob && bobWeight > 0.001f)
             {
-                float w = bobWeight;
+                float w = bobWeight * Mathf.Lerp(1f, runBobScale, runBlend);
                 float vert = -Mathf.Cos(2f * stepPhase) * bobVertical * w;
                 float lat = Mathf.Sin(stepPhase) * bobLateral * w;
                 eye += Vector3.up * vert + Quaternion.Euler(0, yaw, 0) * Vector3.right * lat;
                 roll = -Mathf.Sin(stepPhase) * bobRoll * w;
                 nod = -Mathf.Cos(2f * stepPhase) * bobNod * w;
             }
+            if (baseFov > 0f) cam.fieldOfView = baseFov + runFovKick * runBlend;
             cam.transform.SetPositionAndRotation(eye, Quaternion.Euler(pitch + nod, yaw, roll));
         }
 
         void Footstep()
         {
             if (!footAudio || steps == null) return;
-            footAudio.pitch = Random.Range(0.88f, 1.08f);
-            footAudio.PlayOneShot(steps[Random.Range(0, steps.Length)], Random.Range(0.75f, 1f));
+            footAudio.pitch = Random.Range(0.88f, 1.08f) + 0.1f * runBlend;
+            footAudio.PlayOneShot(steps[Random.Range(0, steps.Length)], Random.Range(0.75f, 1f) * Mathf.Lerp(1f, runStepVolume, runBlend));
         }
 
         // Soft muffled step on a wooden / carpeted floor.
@@ -197,13 +218,21 @@ namespace Sputnik
             seatYawOff = seatPitchOff = 0;
             cc.enabled = false;
             planarVel = Vector3.zero; bobWeight = 0;
+            ResetRun();   // monitor framing depends on the camera FOV
             var p = MonitorPose();
             StartCoroutine(Blend(p.position, p.rotation, 1.1f, PlayMode.Desktop, false));
+        }
+
+        void ResetRun()
+        {
+            runBlend = 0f;
+            if (baseFov > 0f) cam.fieldOfView = baseFov;
         }
 
         IEnumerator Blend(Vector3 toPos, Quaternion toRot, float dur, PlayMode after, bool walkAfter)
         {
             busy = true;
+            ResetRun();
             GameState.I.SetMode(PlayMode.Interface);
             var fromPos = cam.transform.position;
             var fromRot = cam.transform.rotation;

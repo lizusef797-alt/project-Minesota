@@ -9,7 +9,7 @@ namespace Sputnik
 {
     // Touch HUD for Android, built at runtime: dynamic stick (left), look pad (right),
     // context buttons, fire button, crosshair, pause menu, toasts.
-    // Keyboard/mouse fallback for editor testing: WASD, E, Tab, Space, Esc.
+    // Keyboard/mouse fallback for editor testing: WASD, Shift (run), E, Tab, Space, Esc.
     [DefaultExecutionOrder(-50)]
     public class MobileControls : MonoBehaviour
     {
@@ -21,6 +21,7 @@ namespace Sputnik
         public Vector2 LookDelta { get; private set; }   // degrees this frame (yaw, pitch)
         public bool FireHeld { get; private set; }
         public bool FirePressed { get; private set; }
+        public bool Run { get; private set; }             // sprint: stick pushed to the rim (touch) or Shift held
 
         Canvas canvas;
         RectTransform stickArea, stickBase, stickKnob, lookPad, screenTouch;
@@ -34,6 +35,7 @@ namespace Sputnik
         Vector2 lookAccum;
         bool firePressedLatch, touchFire;
         int stickPointer = int.MinValue;
+        bool stickRun;
         Vector2 stickOrigin;
         const float StickRadius = 120f;
 
@@ -106,6 +108,8 @@ namespace Sputnik
             }
             if (stickPointer == int.MinValue && kbMove != Vector2.zero) Move = kbMove.normalized;
             else if (stickPointer == int.MinValue) Move = Vector2.zero;
+            bool kbRun = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed);
+            Run = !paused && (stickPointer != int.MinValue ? stickRun : kbRun && kbMove != Vector2.zero);
 
             var mouse = Mouse.current;
             if (mouse != null && mouse.rightButton.isPressed && !paused)
@@ -158,6 +162,10 @@ namespace Sputnik
             stickKnob.anchoredPosition = stickOrigin + off;
             var m = off / StickRadius;
             Move = m.magnitude < 0.12f ? Vector2.zero : m;
+            // sprint with hysteresis: engages at the rim pointing forward, releases once pulled back
+            float mag = m.magnitude;
+            bool run = stickRun ? (mag >= 0.8f && m.y >= 0.5f * mag) : (mag >= 0.95f && m.y >= 0.7f * mag);
+            if (run != stickRun) { stickRun = run; TintStick(); }
         }
 
         void StickUp(PointerEventData e) { if (e.pointerId == stickPointer) ResetStick(); }
@@ -166,7 +174,15 @@ namespace Sputnik
         {
             stickPointer = int.MinValue;
             Move = Vector2.zero;
+            if (stickRun) { stickRun = false; TintStick(); }
             if (stickBase != null) { stickBase.anchoredPosition = new Vector2(260, 260); stickKnob.anchoredPosition = stickBase.anchoredPosition; }
+        }
+
+        void TintStick()
+        {
+            if (stickKnob == null || stickBase == null) return;
+            stickKnob.GetComponent<Image>().color = stickRun ? new Color(1f, 0.78f, 0.42f, 0.75f) : new Color(1, 1, 1, 0.42f);
+            stickBase.GetComponent<Image>().color = stickRun ? new Color(1f, 0.78f, 0.42f, 0.28f) : new Color(1, 1, 1, 0.16f);
         }
 
         void LookDrag(PointerEventData e) { lookAccum += e.delta; Ping(); }
