@@ -1,0 +1,3124 @@
+{
+ "materials": [
+  {
+   "name": "alarm_clock_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "alarm_clock_01_diff_1k.jpg",
+   "normalTex": "alarm_clock_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "alarm_clock_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "alarm_clock_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "alarm_clock_01_Glass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "alarm_clock_01_diff_1k.jpg",
+   "normalTex": "alarm_clock_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "alarm_clock_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "alarm_clock_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "alarm_clock_01_diff_1k.jpg",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "BLENDED"
+  },
+  {
+   "name": "Amber reflector",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.58,
+    0.19,
+    0.028,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.23,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.23,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Anthracite saddle",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.07,
+    0.062,
+    0.057,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.49,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Asphalt",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.055,
+    0.059,
+    0.061,
+    1.0
+   ],
+   "baseTex": "Asphalt_BaseColor.jpg",
+   "normalTex": "asphalt_04_nor_gl.jpg",
+   "roughness": 0.79,
+   "roughTex": "asphalt_04_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "binder_notebook",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "binder_notebook_diff_1k.jpg",
+   "normalTex": "binder_notebook_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "binder_notebook_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "binder_notebook_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Blue projector optic",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.096,
+    0.224,
+    0.345,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.115,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.52,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "book_encyclopedia_set_01_cover",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "book_encyclopedia_set_01_cover_diff_1k.jpg",
+   "normalTex": "book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "book_encyclopedia_set_01_cover_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "book_encyclopedia_set_01_cover_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "book_encyclopedia_set_01_cover.001",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "book_encyclopedia_set_01_cover_diff_1k.jpg",
+   "normalTex": "book_encyclopedia_set_01_cover_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "book_encyclopedia_set_01_cover_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "book_encyclopedia_set_01_cover_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "book_encyclopedia_set_01_paper",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "book_encyclopedia_set_01_paper_diff_1k.jpg",
+   "normalTex": "book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "book_encyclopedia_set_01_paper_roughness_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "book_encyclopedia_set_01_paper_roughness_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "book_encyclopedia_set_01_paper.001",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "book_encyclopedia_set_01_paper_diff_1k.jpg",
+   "normalTex": "book_encyclopedia_set_01_paper_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "book_encyclopedia_set_01_paper_roughness_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "book_encyclopedia_set_01_paper_roughness_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Brass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.42,
+    0.26,
+    0.104,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.32,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.7,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "CarPaint",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.065,
+    0.118,
+    0.135,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.24,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.53,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "ceiling_fan",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "ceiling_fan_diff_1k.jpg",
+   "normalTex": "ceiling_fan_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "ceiling_fan_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "ceiling_fan_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "ceiling_fan_emissive_1k.jpg",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Chalk",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.78,
+    0.73,
+    0.63,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.83,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Charcoal",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.055,
+    0.065,
+    0.066,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.89,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Clapboard Clay",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.295,
+    0.29,
+    1.0
+   ],
+   "baseTex": "Clay_weatherboard.jpg",
+   "normalTex": "",
+   "roughness": 0.69,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Clapboard Cream",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.295,
+    0.29,
+    1.0
+   ],
+   "baseTex": "Cream_weatherboard.jpg",
+   "normalTex": "",
+   "roughness": 0.69,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Clapboard Fern",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.295,
+    0.29,
+    1.0
+   ],
+   "baseTex": "Fern_weatherboard.jpg",
+   "normalTex": "",
+   "roughness": 0.69,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Clapboard Storm",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.295,
+    0.29,
+    1.0
+   ],
+   "baseTex": "Storm_weatherboard.jpg",
+   "normalTex": "",
+   "roughness": 0.69,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Climate silk print",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.44,
+    0.42,
+    0.4,
+    1.0
+   ],
+   "baseTex": "Touring_climate.png",
+   "normalTex": "",
+   "roughness": 0.48,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.16,
+   "emissionTex": "Touring_climate.png",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Coffee",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.036,
+    0.014,
+    0.006,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.16,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Compass dial enamel",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.16,
+    0.23,
+    0.2,
+    1.0
+   ],
+   "baseTex": "Meridian_compass_face.png",
+   "normalTex": "",
+   "roughness": 0.46,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Concrete",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.31,
+    0.31,
+    0.285,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "DecorAtlas",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.65,
+    0.6,
+    0.48,
+    1.0
+   ],
+   "baseTex": "DecorAtlas.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Denim",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.14,
+    0.18,
+    0.205,
+    1.0
+   ],
+   "baseTex": "Denim_BaseColor.jpg",
+   "normalTex": "denim_fabric_nor_gl.jpg",
+   "roughness": 0.88,
+   "roughTex": "denim_fabric_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "desk_lamp_arm_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "desk_lamp_arm_01_diff_1k.jpg",
+   "normalTex": "desk_lamp_arm_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "desk_lamp_arm_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "desk_lamp_arm_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "desk_lamp_arm_01_light",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "desk_lamp_arm_01_diff_1k.jpg",
+   "normalTex": "desk_lamp_arm_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "desk_lamp_arm_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "desk_lamp_arm_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    0.9838,
+    0.6491
+   ],
+   "emissionStrength": 1.0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "dining_chair_02",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "dining_chair_02_diff_1k.jpg",
+   "normalTex": "dining_chair_02_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "dining_chair_02_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "dining_chair_02_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Domestic prints",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.65,
+    0.6,
+    0.48,
+    1.0
+   ],
+   "baseTex": "Domestic_print_atlas.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "DRL opal",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.75,
+    0.83,
+    0.84,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.22,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.28,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    0.75,
+    0.83,
+    0.84
+   ],
+   "emissionStrength": 0.14,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "electric_stove",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "electric_stove_diff_1k.jpg",
+   "normalTex": "electric_stove_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "electric_stove_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "electric_stove_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "electric_stove_glass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "electric_stove_diff_1k.jpg",
+   "normalTex": "electric_stove_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "electric_stove_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "electric_stove_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "electric_stove_diff_1k.jpg",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "BLENDED"
+  },
+  {
+   "name": "Floor",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.2,
+    0.1,
+    0.055,
+    1.0
+   ],
+   "baseTex": "Floor_BaseColor.jpg",
+   "normalTex": "wood_floor_nor_gl.jpg",
+   "roughness": 0.42,
+   "roughTex": "wood_floor_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "food_apple_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "food_apple_01_diff_1k.jpg",
+   "normalTex": "food_apple_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "food_apple_01_rough_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "food_apple_01_rough_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "GlassDark",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.018,
+    0.032,
+    0.041,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.13,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.35,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Granite",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.37,
+    0.35,
+    0.3,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.35,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Grass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.095,
+    0.13,
+    0.066,
+    1.0
+   ],
+   "baseTex": "Grass_BaseColor.jpg",
+   "normalTex": "grass_ground_nor_gl.jpg",
+   "roughness": 0.95,
+   "roughTex": "grass_ground_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Heathered olive",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.57,
+    0.49,
+    0.365,
+    1.0
+   ],
+   "baseTex": "Heathered_olive.jpg",
+   "normalTex": "denim_fabric_nor_gl.jpg",
+   "roughness": 0.9,
+   "roughTex": "denim_fabric_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Household photo prints",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.5,
+    0.48,
+    0.42,
+    1.0
+   ],
+   "baseTex": "Family_snapshots.jpg",
+   "normalTex": "",
+   "roughness": 0.5,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Ice blue status",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.22,
+    0.56,
+    0.68,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.27,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.12,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    0.22,
+    0.56,
+    0.68
+   ],
+   "emissionStrength": 0.9,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Ink",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.017,
+    0.021,
+    0.024,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.38,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.12,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Instrument satin",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.126,
+    0.136,
+    0.137,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.33,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.43,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Ivory",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.73,
+    0.68,
+    0.56,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.48,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Landscape",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.25,
+    0.32,
+    0.28,
+    1.0
+   ],
+   "baseTex": "Landscape.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Leaf sprays",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.31,
+    0.37,
+    0.23,
+    1.0
+   ],
+   "baseTex": "Botanical_sprays.png",
+   "normalTex": "",
+   "roughness": 0.87,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "Botanical_sprays.png",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Leather",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.047,
+    0.039,
+    0.033,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.45,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Lens reflector",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.5,
+    0.55,
+    0.56,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.19,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.7,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Linen",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.57,
+    0.49,
+    0.365,
+    1.0
+   ],
+   "baseTex": "Linen_BaseColor.jpg",
+   "normalTex": "denim_fabric_nor_gl.jpg",
+   "roughness": 0.9,
+   "roughTex": "denim_fabric_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Marine canvas",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.57,
+    0.49,
+    0.365,
+    1.0
+   ],
+   "baseTex": "Marine_canvas.jpg",
+   "normalTex": "denim_fabric_nor_gl.jpg",
+   "roughness": 0.9,
+   "roughTex": "denim_fabric_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Mat",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.17,
+    0.102,
+    1.0
+   ],
+   "baseTex": "Mat.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Mirror",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.85,
+    0.88,
+    0.88,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.045,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 1.0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "modern_coffee_table_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "modern_coffee_table_01_diff_1k.jpg",
+   "normalTex": "modern_coffee_table_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "modern_coffee_table_01_rough_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "modern_coffee_table_01_rough_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Moss",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.105,
+    0.155,
+    0.087,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.81,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Mushroom",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.39,
+    0.32,
+    0.25,
+    1.0
+   ],
+   "baseTex": "Mushroom_BaseColor.jpg",
+   "normalTex": "plastered_wall_02_nor_gl.jpg",
+   "roughness": 0.84,
+   "roughTex": "plastered_wall_02_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Night window atlas",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.4,
+    0.31,
+    0.18,
+    1.0
+   ],
+   "baseTex": "Neighbor_window_atlas.jpg",
+   "normalTex": "",
+   "roughness": 0.42,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.94,
+   "emissionTex": "Neighbor_window_atlas.jpg",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Oak",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.36,
+    0.2,
+    0.098,
+    1.0
+   ],
+   "baseTex": "Oak_BaseColor.jpg",
+   "normalTex": "wood_planks_nor_gl.jpg",
+   "roughness": 0.43,
+   "roughTex": "wood_planks_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Ochre",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.48,
+    0.31,
+    0.13,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.72,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Ochre wool",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.57,
+    0.49,
+    0.365,
+    1.0
+   ],
+   "baseTex": "Ochre_wool.jpg",
+   "normalTex": "denim_fabric_nor_gl.jpg",
+   "roughness": 0.9,
+   "roughTex": "denim_fabric_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Optical polycarbonate",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.58,
+    0.71,
+    0.77,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.13,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.12,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 0.14,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Painted zinc",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.48,
+    0.5,
+    0.47,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.43,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.31,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Paper",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.75,
+    0.69,
+    0.56,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.83,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Porcelain",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.79,
+    0.72,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.23,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "pot_enamel_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "pot_enamel_01_diff_1k.jpg",
+   "normalTex": "pot_enamel_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "pot_enamel_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "pot_enamel_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "potted_plant_02_leaves",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "potted_plant_02_leaves_diff_1k.jpg",
+   "normalTex": "potted_plant_02_leaves_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "potted_plant_02_leaves_rough_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "potted_plant_02_leaves_rough_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "potted_plant_02_leaves_diff_1k.jpg",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "potted_plant_02_pot",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "potted_plant_02_pot_diff_1k.jpg",
+   "normalTex": "potted_plant_02_pot_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "potted_plant_02_pot_rough_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "potted_plant_02_pot_rough_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "potted_plant_04",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "potted_plant_04_diff_1k.jpg",
+   "normalTex": "potted_plant_04_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "potted_plant_04_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "potted_plant_04_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Print",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.32,
+    0.31,
+    0.245,
+    1.0
+   ],
+   "baseTex": "Print.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Red tail lens",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.32,
+    0.014,
+    0.011,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.19,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.18,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Roof",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.07,
+    0.081,
+    0.085,
+    1.0
+   ],
+   "baseTex": "Roof_Shingle.jpg",
+   "normalTex": "",
+   "roughness": 0.9,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "rubber_boots",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "rubber_boots_diff_1k.jpg",
+   "normalTex": "rubber_boots_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "rubber_boots_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "rubber_boots_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Rug",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.26,
+    0.12,
+    0.074,
+    1.0
+   ],
+   "baseTex": "Heriz_Wool_BaseColor.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Rust",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.31,
+    0.102,
+    0.06,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.83,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Sage",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.18,
+    0.235,
+    0.205,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.48,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Screen_ArchivePreview",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.12,
+    0.17,
+    0.19,
+    1.0
+   ],
+   "baseTex": "Archive_DisplayPreview.png",
+   "normalTex": "",
+   "roughness": 0.42,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.72,
+   "emissionTex": "Archive_DisplayPreview.png",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Shade",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.82,
+    0.59,
+    0.33,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.84,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    0.82,
+    0.59,
+    0.33
+   ],
+   "emissionStrength": 0.58,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Siding",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.24,
+    0.295,
+    0.29,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.69,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Smoked automotive glass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.058,
+    0.103,
+    0.123,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.09,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.32,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 0.32,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Speedometer vermilion",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.86,
+    0.185,
+    0.05,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.28,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.16,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    0.86,
+    0.185,
+    0.05
+   ],
+   "emissionStrength": 0.6,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Steel",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.36,
+    0.38,
+    0.37,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.28,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.78,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "street_lamp_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "street_lamp_01_diff_1k.jpg",
+   "normalTex": "street_lamp_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "street_lamp_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "street_lamp_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "street_lamp_01_bulb",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "street_lamp_01_diff_1k.jpg",
+   "normalTex": "street_lamp_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "street_lamp_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "street_lamp_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "street_lamp_01_glass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "street_lamp_01_diff_1k.jpg",
+   "normalTex": "street_lamp_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "street_lamp_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "street_lamp_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "street_lamp_01_diff_1k.jpg",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "BLENDED"
+  },
+  {
+   "name": "Studio bathroom-sink_body",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "bathroom-sink_body_basecolor.jpg",
+   "normalTex": "bathroom-sink_body_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "bathroom-sink_body_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "bathroom-sink_body_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio bathroom-sink_door_l",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "bathroom-sink_door_l_basecolor.jpg",
+   "normalTex": "bathroom-sink_door_l_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "bathroom-sink_door_l_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "bathroom-sink_door_l_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio bathroom-sink_door_r",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "bathroom-sink_door_r_basecolor.jpg",
+   "normalTex": "bathroom-sink_door_r_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "bathroom-sink_door_r_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "bathroom-sink_door_r_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio bathroom-sink_mirror",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "bathroom-sink_mirror_basecolor.jpg",
+   "normalTex": "bathroom-sink_mirror_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "bathroom-sink_mirror_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "bathroom-sink_mirror_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio bathtub_body",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "bathtub_body_basecolor.jpg",
+   "normalTex": "bathtub_body_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "bathtub_body_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "bathtub_body_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio gaming-pc_body",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "gaming-pc_body_basecolor.jpg",
+   "normalTex": "",
+   "roughness": 0.45,
+   "roughTex": "gaming-pc_body_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "gaming-pc_body_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio toilet_body",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "toilet_body_basecolor.jpg",
+   "normalTex": "toilet_body_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "toilet_body_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "toilet_body_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio toilet_lid",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "toilet_lid_basecolor.jpg",
+   "normalTex": "toilet_lid_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "toilet_lid_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "toilet_lid_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Studio toilet_seat",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.64,
+    0.64,
+    0.64,
+    1.0
+   ],
+   "baseTex": "toilet_seat_basecolor.jpg",
+   "normalTex": "toilet_seat_nor_gl.jpg",
+   "roughness": 0.45,
+   "roughTex": "toilet_seat_rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "toilet_seat_metal.jpg",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Tartan",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.28,
+    0.18,
+    0.13,
+    1.0
+   ],
+   "baseTex": "Tartan.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Tile",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.35,
+    0.405,
+    0.378,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.31,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "TilePattern",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.45,
+    0.46,
+    0.43,
+    1.0
+   ],
+   "baseTex": "TilePattern.jpg",
+   "normalTex": "",
+   "roughness": 0.85,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Touring seat weave",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.44,
+    0.42,
+    0.4,
+    1.0
+   ],
+   "baseTex": "Touring_herringbone.jpg",
+   "normalTex": "",
+   "roughness": 0.95,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Wagon amber signal",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.48,
+    0.106,
+    0.01,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.21,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0.26,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    0.19,
+    0.012
+   ],
+   "emissionStrength": 0.006,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Wagon instrument face",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.18,
+    0.2,
+    0.18,
+    1.0
+   ],
+   "baseTex": "Wagon_instruments.png",
+   "normalTex": "",
+   "roughness": 0.43,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.88,
+   "emissionTex": "Wagon_instruments.png",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Wagon radio LCD",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.18,
+    0.2,
+    0.18,
+    1.0
+   ],
+   "baseTex": "Wagon_radio.png",
+   "normalTex": "",
+   "roughness": 0.43,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0.88,
+   "emissionTex": "Wagon_radio.png",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Walnut",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.22,
+    0.105,
+    0.053,
+    1.0
+   ],
+   "baseTex": "Walnut_BaseColor.jpg",
+   "normalTex": "wood_planks_nor_gl.jpg",
+   "roughness": 0.39,
+   "roughTex": "wood_planks_Rough.jpg",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Wheel rubber",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.022,
+    0.025,
+    0.026,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.67,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "WindowGlass",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.7,
+    0.8,
+    0.9,
+    1.0
+   ],
+   "baseTex": "",
+   "normalTex": "",
+   "roughness": 0.08,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "wooden_bowl_01",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.8,
+    0.8,
+    0.8,
+    1.0
+   ],
+   "baseTex": "wooden_bowl_01_diff_1k.jpg",
+   "normalTex": "wooden_bowl_01_nor_gl_1k.jpg",
+   "roughness": 0.5,
+   "roughTex": "wooden_bowl_01_arm_1k.jpg",
+   "roughChan": "Green",
+   "metallic": 0,
+   "metalTex": "wooden_bowl_01_arm_1k.jpg",
+   "metalChan": "Blue",
+   "alpha": 1.0,
+   "alphaTex": "",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  },
+  {
+   "name": "Woodland silhouettes",
+   "shader": "BSDF_PRINCIPLED",
+   "baseColor": [
+    0.31,
+    0.37,
+    0.23,
+    1.0
+   ],
+   "baseTex": "Woodland_distance.png",
+   "normalTex": "",
+   "roughness": 0.87,
+   "roughTex": "",
+   "roughChan": "",
+   "metallic": 0,
+   "metalTex": "",
+   "metalChan": "",
+   "alpha": 1.0,
+   "alphaTex": "Woodland_distance.png",
+   "alphaChan": "",
+   "emission": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "emissionStrength": 0,
+   "emissionTex": "",
+   "transmission": 0,
+   "blend": "DITHERED"
+  }
+ ]
+}
