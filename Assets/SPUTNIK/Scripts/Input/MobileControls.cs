@@ -30,6 +30,8 @@ namespace Sputnik
         Button actionBtn, secondaryBtn, fireBtn, pauseBtn;
         Text actionLabel, secondaryLabel, toastText, clockText;
         GameObject crosshair, pausePanel;
+        RectTransform hudRoot, safeArea;
+        bool ctxSuppressed, actOn, secOn;
         Action onAction, onSecondary;
         float toastUntil;
         Vector2 lookAccum;
@@ -56,8 +58,8 @@ namespace Sputnik
         void OnPauseChanged(bool p) { if (pausePanel) pausePanel.SetActive(p); if (p) ResetStick(); }
 
         // ---------- public API used by gameplay ----------
-        public void SetAction(string label, Action cb) { SetButton(actionBtn, actionLabel, label, cb, ref onAction); }
-        public void SetSecondary(string label, Action cb) { SetButton(secondaryBtn, secondaryLabel, label, cb, ref onSecondary); }
+        public void SetAction(string label, Action cb) { actOn = SetButton(actionBtn, actionLabel, label, cb, ref onAction); }
+        public void SetSecondary(string label, Action cb) { secOn = SetButton(secondaryBtn, secondaryLabel, label, cb, ref onSecondary); }
         public void ShowStick(bool on) { stickArea.gameObject.SetActive(on); if (!on) ResetStick(); }
         public void ShowLook(bool on) { lookPad.gameObject.SetActive(on); }
         public void ShowFire(bool on) { fireBtn.gameObject.SetActive(on); if (!on) { FireHeld = false; touchFire = false; } }
@@ -72,13 +74,31 @@ namespace Sputnik
             toastUntil = Time.unscaledTime + seconds;
         }
 
-        void SetButton(Button b, Text t, string label, Action cb, ref Action slot)
+        bool SetButton(Button b, Text t, string label, Action cb, ref Action slot)
         {
             slot = cb;
             bool on = !string.IsNullOrEmpty(label) && cb != null;
-            b.gameObject.SetActive(on);
+            b.gameObject.SetActive(on && !ctxSuppressed);
             if (on) t.text = label;
+            return on;
         }
+
+        // The phone hides the context buttons while it is open; gameplay keeps updating them underneath.
+        public void SuppressContext(bool s)
+        {
+            ctxSuppressed = s;
+            actionBtn.gameObject.SetActive(actOn && !s);
+            secondaryBtn.gameObject.SetActive(secOn && !s);
+        }
+
+        // Overlay above the touch HUD but below the pause menu (the phone).
+        public void AddOverlay(RectTransform rt)
+        {
+            rt.SetParent(hudRoot, false);
+            rt.SetSiblingIndex(pausePanel.transform.GetSiblingIndex());
+        }
+
+        public void AddToSafeArea(RectTransform rt) { rt.SetParent(safeArea, false); }
 
         // ---------- per-frame ----------
         void LateUpdate()
@@ -210,7 +230,7 @@ namespace Sputnik
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920, 1080);
             scaler.matchWidthOrHeight = 1f;
-            var root = (RectTransform)cgo.transform;
+            RectTransform root = hudRoot = (RectTransform)cgo.transform;
 
             // full-screen touch surface behind all buttons (used by the PC desktop)
             screenTouch = Rect("ScreenTouch", root, Vector2.zero, Vector2.one);
@@ -222,7 +242,7 @@ namespace Sputnik
             screenTouch.gameObject.SetActive(false);
 
             // safe area container
-            var safe = Rect("SafeArea", root, Vector2.zero, Vector2.one);
+            RectTransform safe = safeArea = Rect("SafeArea", root, Vector2.zero, Vector2.one);
             safe.gameObject.AddComponent<SafeAreaFitter>();
 
             // look pad: right 58% of screen

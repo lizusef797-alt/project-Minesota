@@ -27,6 +27,9 @@ namespace Sputnik
     {
         public static ChatService I { get; private set; }
         public const string PostAttachment = "x_post";
+        // The archive post Sam shares (shown on the PC and in the phone's X app).
+        public const string PostAuthor = "Окружной архив", PostHandle = "@countyfiles", PostTime = "21:37";
+        public const string PostText = "В подшивке за 1978-й нашёл заметку о закрытии подъезда к старой геодезической станции. Под фото подписано «южный конец Миллер-роуд». На нынешней карте улица заканчивается в жилом квартале. В комментариях пишут, что рядом мог быть подземный объект. Кто-нибудь узнаёт бетонное здание?";
 
         public readonly List<Chat> chats = new List<Chat>();
         public event Action<Chat> Changed;      // any change (redraw)

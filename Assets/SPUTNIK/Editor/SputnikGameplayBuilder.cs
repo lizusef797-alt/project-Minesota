@@ -148,6 +148,7 @@ public static class SputnikGameplayBuilder
         var dir = sys.AddComponent<SceneDirector>();
         dir.player = pc; dir.shiftEnd = game;
         sys.AddComponent<ChatService>();
+        sys.AddComponent<PhoneUI>();
         var deskGo = new GameObject("PC_Desktop");
         deskGo.transform.SetParent(sys.transform, false);
         var desk = deskGo.AddComponent<PcDesktop>();

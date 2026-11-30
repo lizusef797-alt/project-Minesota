@@ -48,7 +48,7 @@ namespace Sputnik
         const float ChatW = 694f;
         const string PromptStr = "~$ ";
         static readonly Color TermText = new Color(0.72f, 0.92f, 0.74f), TermBright = new Color(0.9f, 1f, 0.9f);
-        const string PostText = "В подшивке за 1978-й нашёл заметку о закрытии подъезда к старой геодезической станции. Под фото подписано «южный конец Миллер-роуд». На нынешней карте улица заканчивается в жилом квартале. В комментариях пишут, что рядом мог быть подземный объект. Кто-нибудь узнаёт бетонное здание?";
+        const string PostText = ChatService.PostText;
 
         RenderTexture rt; Camera dcam; Canvas canvas;
         RectTransform root, desk, winLayer, gameLayer, overLayer;

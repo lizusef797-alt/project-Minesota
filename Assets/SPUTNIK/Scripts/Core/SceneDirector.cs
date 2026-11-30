@@ -55,7 +55,9 @@ namespace Sputnik
 #if UNITY_ANDROID && !UNITY_EDITOR
             Handheld.Vibrate();
 #endif
-            MobileControls.I.Toast("Сэм · 1 новое сообщение", 5f);
+            // Walking/Seated: the phone peeks with a banner; Desktop: the PC shows its own notification.
+            if (PhoneUI.I == null || GameState.I.Mode == PlayMode.MiniGame)
+                MobileControls.I.Toast("Сэм · 1 новое сообщение", 5f);
         }
     }
 }
