@@ -118,7 +118,7 @@ namespace Sputnik
             // Progress("drink") fires on every sip; react only when the drink is finished.
             var k = KitchenSnack.I;
             if (what != "drink" || !active || ready || k == null || !k.DrinkDone) return;
-            drinkNews = (k.ChosenDrink == KitchenSnack.Drink.Coffee ? "Кофе" : "Чай") + " допит";
+            drinkNews = (k.ChosenDrink == KitchenSnack.Drink.Coffee ? "Кофе" : "Чай") + " допит · кружку — в раковину";
             if (!(hasKeys && hasCompass)) hintIn = 2.6f;   // "Чай допит" stays for 2.5 s, then the rest of the list
         }
 
@@ -129,7 +129,10 @@ namespace Sputnik
             if (ready) return;
             ready = true; hintIn = -1f;
             // one toast instead of "Чай допит" being replaced in the same frame
-            Toast(drinkNews != null ? drinkNews + " · всё собрано, пора выходить" : "Всё собрано · пора выходить", 3.5f);
+            var ks = KitchenSnack.I; string dirty = ks != null ? ks.DirtyDishes : null;
+            string go = dirty != null ? "всё собрано · помойте " + dirty + " и выходите" : "всё собрано, пора выходить";
+            string news = drinkNews != null ? drinkNews.Replace(" · кружку — в раковину", "") : null;
+            Toast(news != null ? news + " · " + go : char.ToUpper(go[0]) + go.Substring(1), 4f);
             drinkNews = null;
             if (Completed != null) Completed();
         }
@@ -175,7 +178,9 @@ namespace Sputnik
             {
                 if (!active || ready) return null;
                 var r = Remaining;
-                return r == null ? null : "Собраться: " + r;
+                if (r == null) return null;
+                var ks = KitchenSnack.I; string dirty = ks != null ? ks.DirtyDishes : null;
+                return "Собраться: " + r + (dirty != null ? " · помойте " + dirty : "");
             }
         }
 

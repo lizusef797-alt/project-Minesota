@@ -9,7 +9,7 @@ namespace Sputnik
 {
     // Touch HUD for Android, built at runtime: dynamic stick (left), look pad (right),
     // context buttons, fire button, crosshair, pause menu, toasts.
-    // Keyboard/mouse fallback for editor testing: WASD, Shift (run), E, Tab, Space, Esc.
+    // Keyboard/mouse fallback for editor testing: WASD, Shift (run), C / Ctrl (crouch), E, Tab, Space, Esc.
     [DefaultExecutionOrder(-50)]
     public class MobileControls : MonoBehaviour
     {
@@ -22,6 +22,9 @@ namespace Sputnik
         public bool FireHeld { get; private set; }
         public bool FirePressed { get; private set; }
         public bool Run { get; private set; }             // sprint: stick pushed to the rim (touch) or Shift held
+        public bool CrouchWanted { get; private set; }    // toggle: "Присесть" button or C / Ctrl
+        public bool CrouchShown => crouchBtn != null && crouchBtn.gameObject.activeInHierarchy;
+        Button crouchBtn; Text crouchLabel;
 
         Canvas canvas;
         RectTransform stickArea, stickBase, stickKnob, lookPad, screenTouch;
@@ -68,6 +71,17 @@ namespace Sputnik
         public void ShowCrosshair(bool on) { crosshair.SetActive(on); }
         public void ShowHud(bool on) { canvas.enabled = on; }
         public void ShowScreenTouch(bool on) { if (screenTouch) screenTouch.gameObject.SetActive(on); }
+        public void ShowCrouch(bool on) { if (crouchBtn) crouchBtn.gameObject.SetActive(on); }
+        public void ToggleCrouch() { Ping(); CrouchWanted = !CrouchWanted; RefreshCrouch(); }
+        public void ResetCrouch() { CrouchWanted = false; RefreshCrouch(); }
+        public void SetCrouchWanted(bool on) { if (CrouchWanted == on) return; CrouchWanted = on; RefreshCrouch(); }
+
+        void RefreshCrouch()
+        {
+            if (!crouchBtn) return;
+            crouchLabel.text = CrouchWanted ? "Встать" : "Присесть";
+            crouchBtn.GetComponent<Image>().color = CrouchWanted ? new Color(1f, 0.78f, 0.42f, 0.55f) : new Color(0.08f, 0.09f, 0.11f, 0.62f);
+        }
 
         public void Toast(string msg, float seconds = 3f)
         {
@@ -125,6 +139,7 @@ namespace Sputnik
                     if (kb.eKey.wasPressedThisFrame && actionBtn.gameObject.activeInHierarchy) InvokeAction();
                     if (kb.tabKey.wasPressedThisFrame && secondaryBtn.gameObject.activeInHierarchy) InvokeSecondary();
                     if (kb.spaceKey.wasPressedThisFrame && fireBtn.gameObject.activeInHierarchy) { firePressedLatch = true; Ping(); }
+                    if ((kb.cKey.wasPressedThisFrame || kb.leftCtrlKey.wasPressedThisFrame) && CrouchShown) ToggleCrouch();
                 }
                 if (kbMove != Vector2.zero) Ping();
             }
@@ -279,6 +294,11 @@ namespace Sputnik
             var fr = fireBtn.gameObject.AddComponent<PointerRelay>();
             fr.down = e => { touchFire = true; firePressedLatch = true; Ping(); };
             fr.up = e => touchFire = false;
+
+            // crouch toggle (walking only), left of the context buttons
+            crouchBtn = MakeButton("Crouch", safe, new Vector2(1, 0), new Vector2(-545, 110), new Vector2(220, 100), out crouchLabel, ToggleCrouch);
+            RefreshCrouch();
+            crouchBtn.gameObject.SetActive(false);
 
             pauseBtn = MakeButton("Pause", safe, new Vector2(1, 1), new Vector2(-90, -80), new Vector2(110, 110), out var pl, TogglePause);
             pl.text = "II"; pl.fontSize = 44;

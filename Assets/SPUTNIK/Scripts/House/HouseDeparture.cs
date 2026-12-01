@@ -76,8 +76,8 @@ namespace Sputnik
 
         public bool CoatOn { get; private set; }
         // going out needs the coat on and, once the sandwich is eaten, the plate washed
-        public bool CanLeave { get { var k = KitchenSnack.I; return CoatOn && (k == null || !k.FoodDone || k.PlateWashed); } }
-        static string LeaveBlock(bool coatOn) { return coatOn ? "Сначала помойте тарелку" : "На улице -3 °C · наденьте пальто, оно на вешалке у двери"; }
+        public bool CanLeave { get { var k = KitchenSnack.I; return CoatOn && (k == null || k.DishesClean); } }
+        static string LeaveBlock(bool coatOn) { var k = KitchenSnack.I; string d = k != null ? k.DirtyDishes : null; return coatOn ? "Сначала помойте " + (d ?? "посуду") + " · раковина на кухне" : "На улице -3 °C · наденьте пальто, оно на вешалке у двери"; }
 
         void Awake()
         {

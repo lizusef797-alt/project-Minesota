@@ -77,6 +77,26 @@ namespace Sputnik
         public bool PlateWashed => washed;
         public Vector3 sinkCenter = new Vector3(0.75f, 0.86f, 3.56f);   // basin of the kitchen sink (Meal preparation mesh)
         bool washed;
+        // Water (SputnikHouseFixes): the basin is dry until something is washed; then the tap runs, water rises and drains.
+        public Transform sinkWater;                                   // unit disc, scaled to the basin at the current level
+        public Transform tapStream;                                   // pivot at the top, 1 m long down -Y
+        public Vector3 tapTip = new Vector3(0.835f, 1.105f, 3.628f);  // gooseneck outlet
+        public Vector2 waterLevels = new Vector2(0.733f, 0.762f);     // basin bottom .. after a wash
+        public float tapWidth = 1.6f;
+        bool mugWashed; float water; Coroutine drain;
+        public bool MugWashed => mugWashed;
+        public float Water => water;
+        public bool TapRunning => tapStream && tapStream.gameObject.activeSelf;
+        // Used dishes have to be washed before leaving the house (HouseDeparture.CanLeave).
+        public bool DishesClean => (!eaten || washed) && (!drinkDone || mugWashed);
+        public string DirtyDishes
+        {
+            get
+            {
+                bool p = eaten && !washed, m = drinkDone && !mugWashed;
+                return p && m ? "кружку и тарелку" : p ? "тарелку" : m ? "кружку" : null;
+            }
+        }
         public bool Done => drinkDone && eaten;
         public bool Started => held != Held.None || mugAt != MugAt.Home || drink != Drink.None || chosen >= 0 || kettleState != KettleState.Cold;
         public string SecondaryLabel => secShown;
@@ -96,6 +116,8 @@ namespace Sputnik
             kettleSrc.clip = clBoil; coffeeSrc.clip = clGurgle; mwSrc.clip = clHum;
 
             SetLiquid(0f);
+            SetWater(0f);
+            if (tapStream) tapStream.gameObject.SetActive(false);
             if (teaBagInMug) teaBagInMug.SetActive(false);
             if (looseWrapper) looseWrapper.SetActive(false);
             if (crumbs) crumbs.SetActive(false);
@@ -156,7 +178,7 @@ namespace Sputnik
             switch (s)
             {
                 case Spot.Mug:
-                    if (mugAt == MugAt.Hand) return null;
+                    if (mugAt == MugAt.Hand || mugWashed) return null;
                     if (brewing) return "Кофе варится · " + Sec(brewLeft);
                     if (held != Held.None) return "Руки заняты";
                     if (level > 0.001f) return drink == Drink.Tea ? "Взять чай" : "Взять кофе";
@@ -198,6 +220,7 @@ namespace Sputnik
                     if (plateAt == PlateAt.Microwave && !heated && heatStarted) return "Разогрев не закончен";
                     return heated && plateAt == PlateAt.Microwave ? "Забрать тарелку" : "Взять тарелку";
                 case Spot.Sink:
+                    if (held == Held.Mug) return drinkDone && !mugWashed ? "Помыть кружку" : null;
                     if (held != Held.Plate || !eaten || washed) return null;
                     return "Помыть тарелку";
                 case Spot.MicrowaveInside:
@@ -287,7 +310,7 @@ namespace Sputnik
                     break;
                 case Spot.MicrowaveInside: PutPlate(turntable, PlateAt.Microwave); break;
                 case Spot.TablePlate: PutPlate(tablePlate, PlateAt.Table); break;
-                case Spot.Sink: StartCoroutine(Wash()); break;
+                case Spot.Sink: StartCoroutine(Wash(held == Held.Mug)); break;
                 case Spot.MicrowavePanel:
                     heatStarted = true; heatRunning = true;
                     if (microwaveLight) microwaveLight.enabled = true;
@@ -382,7 +405,7 @@ namespace Sputnik
             if (sipsLeft <= 0 && !drinkDone)
             {
                 drinkDone = true;
-                Toast(drink == Drink.Tea ? "Чай допит" : "Кофе допит", 2.5f);
+                Toast((drink == Drink.Tea ? "Чай допит" : "Кофе допит") + " · кружку — в раковину", 3.5f);
                 Report("drink");
             }
             busy = false; secDirty = true;
@@ -413,27 +436,84 @@ namespace Sputnik
             busy = false; secDirty = true;
         }
 
-        // Plate held under the tap: crumbs rinsed off, then it goes back on the counter by the sink, clean.
-        IEnumerator Wash()
+        // Held under the running tap: crumbs / coffee rinsed off, water collects in the basin and drains afterwards.
+        // The plate then goes back on the counter by the sink, the mug back to its place by the coffee maker.
+        IEnumerator Wash(bool isMug)
         {
             busy = true; secDirty = true;
+            var item = isMug ? mug : plate;
+            Vector3 a = isMug ? holdMug : holdPlate;
+            Vector3 b = a + (isMug ? new Vector3(-0.03f, -0.05f, 0.06f) : new Vector3(0f, -0.06f, 0.06f));
+            Quaternion ra = item.localRotation;
+            if (drain != null) { StopCoroutine(drain); drain = null; }
             if (handSrc && clPour) handSrc.PlayOneShot(clPour, 0.8f);
-            Vector3 a = holdPlate, b = holdPlate + new Vector3(0f, -0.06f, 0.06f);
-            Quaternion ra = plate.localRotation;
+            float w0 = water;
             for (float t = 0f; t < 1f; t += Time.deltaTime / 2.2f)
             {
                 float e = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, t * 4f)) * Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, (1f - t) * 4f));
-                plate.localPosition = Vector3.Lerp(a, b, e);
-                plate.localRotation = ra * Quaternion.Euler(e * 12f * Mathf.Sin(t * 30f), 0f, e * 35f);
-                if (t > 0.3f && crumbs && crumbs.activeSelf) crumbs.SetActive(false);
+                item.localPosition = Vector3.Lerp(a, b, e);
+                item.localRotation = ra * (isMug ? Quaternion.Euler(e * 55f, 0f, e * 10f * Mathf.Sin(t * 30f))
+                                                 : Quaternion.Euler(e * 12f * Mathf.Sin(t * 30f), 0f, e * 35f));
+                if (!isMug && t > 0.3f && crumbs && crumbs.activeSelf) crumbs.SetActive(false);
+                SetWater(Mathf.Lerp(w0, 1f, t));
+                Tap(t > 0.04f && t < 0.96f);
                 yield return null;
             }
-            if (crumbs) crumbs.SetActive(false);
-            plate.localPosition = a; plate.localRotation = ra;
-            washed = true;
-            PutPlate(prepSpot, PlateAt.Prep);
-            Toast("Тарелка вымыта", 2.5f);
+            Tap(false);
+            drain = StartCoroutine(Drain());
+            item.localPosition = a; item.localRotation = ra;
+            string what;
+            if (isMug)
+            {
+                mugWashed = true; bagIn = false; SetLiquid(0f);
+                if (teaBagInMug) teaBagInMug.SetActive(false);
+                PutMug(mugHome, MugAt.Home);
+                what = "Кружка вымыта · поставлена на место";
+            }
+            else
+            {
+                if (crumbs) crumbs.SetActive(false);
+                washed = true;
+                PutPlate(prepSpot, PlateAt.Prep);
+                what = "Тарелка вымыта";
+            }
+            var left = DirtyDishes;
+            Toast(left != null ? what + " · осталась " + left : what, 3f);
             busy = false; secDirty = true;
+        }
+
+        IEnumerator Drain()
+        {
+            yield return new WaitForSeconds(0.5f);
+            float w0 = water;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / 2.5f) { SetWater(Mathf.Lerp(w0, 0f, t)); yield return null; }
+            SetWater(0f);
+            drain = null;
+        }
+
+        float WaterY => Mathf.Lerp(waterLevels.x, waterLevels.y, water);
+
+        void SetWater(float w)
+        {
+            water = Mathf.Clamp01(w);
+            if (!sinkWater) return;
+            sinkWater.gameObject.SetActive(water > 0.01f);
+            float y = WaterY;
+            sinkWater.position = new Vector3(sinkCenter.x - 0.015f, y, sinkCenter.z - 0.01f);
+            // the basin widens upwards: 0.18 x 0.11 m half-axes at the bottom (0.731 m), 0.25 x 0.16 at 0.75 m
+            float k = Mathf.InverseLerp(0.731f, 0.75f, y);
+            var ps = sinkWater.parent ? sinkWater.parent.lossyScale : Vector3.one;
+            sinkWater.localScale = new Vector3(Mathf.Lerp(0.17f, 0.25f, k) / ps.x, 1f / ps.y, Mathf.Lerp(0.105f, 0.16f, k) / ps.z);
+        }
+
+        void Tap(bool on)
+        {
+            if (!tapStream) return;
+            if (tapStream.gameObject.activeSelf != on) tapStream.gameObject.SetActive(on);
+            if (!on) return;
+            var ps = tapStream.parent ? tapStream.parent.lossyScale : Vector3.one;
+            tapStream.SetPositionAndRotation(tapTip, Quaternion.identity);
+            tapStream.localScale = new Vector3(tapWidth / ps.x, Mathf.Max(0.01f, tapTip.y - WaterY) / ps.y, tapWidth / ps.z);
         }
 
         IEnumerator Pour()
@@ -531,7 +611,7 @@ namespace Sputnik
                 if (now && !inZone && !HintsMuted)
                 {
                     if (!everEntered && !Started) Toast("Кухня · чай или кофе, сэндвич в холодильнике", 3.5f);
-                    else if (Started && !Done) { var h = NextHint; if (h != null) Toast(h, 4f); }
+                    else if (Started && (!Done || !DishesClean)) { var h = NextHint; if (h != null) Toast(h, 4f); }
                     everEntered = true;
                 }
                 inZone = now;
@@ -542,7 +622,7 @@ namespace Sputnik
         {
             secDirty = true; secShown = null;
             var t = HeldTransform; if (t) t.gameObject.SetActive(m == PlayMode.Walking);
-            if (m == PlayMode.Walking && old != PlayMode.Walking && Started && !Done && !HintsMuted)
+            if (m == PlayMode.Walking && old != PlayMode.Walking && Started && (!Done || !DishesClean) && !HintsMuted)
             {
                 var h = NextHint; if (h != null) Toast(h, 4f);
             }
@@ -569,6 +649,10 @@ namespace Sputnik
             get
             {
                 string d = null, f = null;
+                if (drinkDone && !mugWashed)
+                    d = held == Held.Mug ? "помойте кружку в раковине" : "отнесите кружку в раковину";
+                if (eaten && !washed)
+                    f = held == Held.Plate ? "помойте тарелку в раковине" : "отнесите тарелку в раковину";
                 if (!drinkDone)
                 {
                     string n = drink == Drink.Tea ? "чай" : "кофе";

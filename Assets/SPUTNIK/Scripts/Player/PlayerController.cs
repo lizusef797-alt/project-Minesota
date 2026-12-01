@@ -32,6 +32,14 @@ namespace Sputnik
         public float runBobScale = 1.7f;                      // head bob amplitude multiplier at full run
         public float runFovKick = 6f;                         // extra degrees of FOV at full run
         public float runStepVolume = 1.4f;
+        [Header("Crouching")]
+        public float crouchEyeHeight = 1.0f;
+        public float crouchHeight = 1.15f;                    // CharacterController height while crouched (standing 1.8)
+        public float crouchSpeed = 0.75f;                     // m/s, sneaking
+        public float crouchStride = 0.5f;
+        public float crouchBobScale = 0.6f;
+        public float crouchStepVolume = 0.3f;                 // quieter steps
+        public float crouchTime = 0.28f;                      // seconds to go down / up
         [Header("Seated look limits")]
         public float seatedYawLimit = 75f, seatedPitchUp = 40f, seatedPitchDown = 55f;
         [Header("Car seat look limits")]
@@ -46,6 +54,12 @@ namespace Sputnik
         AudioClip[] steps;
         bool busy;
         float baseFov = -1f, runBlend; bool runHintShown;
+        bool crouched; float crouchBlend, blockedHintT = -10f;
+        const float StandHeight = 1.8f;
+
+        public bool Crouched => crouched;
+        public float CrouchBlend => crouchBlend;
+        public float ColliderHeight => cc ? cc.height : StandHeight;
 
         public bool Busy => busy;
         public Vector3 EyePosition => cam.transform.position;
@@ -130,9 +144,24 @@ namespace Sputnik
 
             var mv = mc ? mc.Move : Vector2.zero;
             if (mv.sqrMagnitude > 1f) mv.Normalize();
-            // run only forward-ish; strafing and backing up stay at walking pace
-            bool wantRun = mc && mc.Run && mv.y > 0.3f;
+
+            // crouch: toggled by the button; with no head room the player stays down (button keeps saying "Встать")
+            bool wantCrouch = mc && mc.CrouchWanted;
+            if (!wantCrouch && crouched && !CanStand())
+            {
+                wantCrouch = true;
+                if (mc) { mc.SetCrouchWanted(true); if (Time.time - blockedHintT > 4f) { blockedHintT = Time.time; mc.Toast("Здесь не выпрямиться", 2f); } }
+            }
+            crouched = wantCrouch;
+            crouchBlend = Mathf.MoveTowards(crouchBlend, crouched ? 1f : 0f, dt / Mathf.Max(0.05f, crouchTime));
+            float ch = Mathf.SmoothStep(0f, 1f, crouchBlend);
+            float h = Mathf.Lerp(StandHeight, crouchHeight, ch);
+            if (Mathf.Abs(cc.height - h) > 1e-4f) { cc.height = h; cc.center = new Vector3(0f, h * 0.5f, 0f); }
+
+            // run only forward-ish; strafing and backing up stay at walking pace; no running while crouched
+            bool wantRun = mc && mc.Run && mv.y > 0.3f && !crouched;
             float speed = wantRun ? runSpeed : walkSpeed * (mv.y < -0.2f ? backwardFactor : 1f);
+            if (crouched) speed = crouchSpeed * (mv.y < -0.2f ? backwardFactor : 1f);
             if (!runHintShown && mc && mv.sqrMagnitude > 0.04f)
             {
                 runHintShown = true;
@@ -155,16 +184,16 @@ namespace Sputnik
             bobWeight = Mathf.MoveTowards(bobWeight, cc.isGrounded ? k : 0f, dt * 3f);
             float rk = runSpeed > walkSpeed ? Mathf.Clamp01((actual - walkSpeed) / (runSpeed - walkSpeed)) : 0f;
             runBlend = Mathf.MoveTowards(runBlend, cc.isGrounded ? rk : 0f, dt * 4f);
-            float stride = Mathf.Lerp(strideLength, runStride, runBlend);
+            float stride = Mathf.Lerp(Mathf.Lerp(strideLength, runStride, runBlend), crouchStride, ch);
             if (actual > 0.05f) stepPhase += actual * dt / stride * Mathf.PI;
             int step = Mathf.FloorToInt(stepPhase / Mathf.PI);
             if (step != lastStep) { lastStep = step; if (bobWeight > 0.3f) Footstep(); }
 
-            var eye = transform.position + Vector3.up * eyeHeight;
+            var eye = transform.position + Vector3.up * Mathf.Lerp(eyeHeight, crouchEyeHeight, ch);
             float roll = 0f, nod = 0f;
             if (headBob && bobWeight > 0.001f)
             {
-                float w = bobWeight * Mathf.Lerp(1f, runBobScale, runBlend);
+                float w = bobWeight * Mathf.Lerp(1f, runBobScale, runBlend) * Mathf.Lerp(1f, crouchBobScale, ch);
                 float vert = -Mathf.Cos(2f * stepPhase) * bobVertical * w;
                 float lat = Mathf.Sin(stepPhase) * bobLateral * w;
                 eye += Vector3.up * vert + Quaternion.Euler(0, yaw, 0) * Vector3.right * lat;
@@ -179,7 +208,28 @@ namespace Sputnik
         {
             if (!footAudio || steps == null) return;
             footAudio.pitch = Random.Range(0.88f, 1.08f) + 0.1f * runBlend;
-            footAudio.PlayOneShot(steps[Random.Range(0, steps.Length)], Random.Range(0.75f, 1f) * Mathf.Lerp(1f, runStepVolume, runBlend));
+            footAudio.PlayOneShot(steps[Random.Range(0, steps.Length)], Random.Range(0.75f, 1f) * Mathf.Lerp(1f, runStepVolume, runBlend) * Mathf.Lerp(1f, crouchStepVolume, crouchBlend));
+        }
+
+        // Room for the standing capsule above the current position (own collider and held things ignored).
+        public bool CanStand()
+        {
+            float r = cc.radius - 0.03f;
+            Vector3 p = transform.position;
+            var hits = Physics.OverlapCapsule(p + Vector3.up * (r + 0.12f), p + Vector3.up * (StandHeight - r), r, ~0, QueryTriggerInteraction.Ignore);
+            foreach (var h in hits)
+            {
+                if (h == cc || h.transform.IsChildOf(transform) || (cam && h.transform.IsChildOf(cam.transform))) continue;
+                return false;
+            }
+            return true;
+        }
+
+        void ResetCrouch()
+        {
+            crouched = false; crouchBlend = 0f;
+            cc.height = StandHeight; cc.center = new Vector3(0f, StandHeight * 0.5f, 0f);
+            if (MobileControls.I) MobileControls.I.ResetCrouch();
         }
 
         // Soft muffled step on a wooden / carpeted floor.
@@ -227,6 +277,7 @@ namespace Sputnik
             cc.enabled = false;
             planarVel = Vector3.zero; bobWeight = 0;
             ResetRun();   // monitor framing depends on the camera FOV
+            ResetCrouch();
             var p = MonitorPose();
             StartCoroutine(Blend(p.position, p.rotation, 1.1f, PlayMode.Desktop, false));
         }
@@ -239,6 +290,7 @@ namespace Sputnik
             carEye = eye; carYaw = yawDeg; carPitch = pitchDeg;
             cc.enabled = false;
             planarVel = Vector3.zero; bobWeight = 0;
+            ResetCrouch();
             StartCoroutine(Blend(eye, Quaternion.Euler(pitchDeg, yawDeg, 0), dur, PlayMode.InCar, false));
         }
 

@@ -184,6 +184,7 @@ public static class SputnikSceneBuilder
         Debug.Log("[SPUTNIK] " + SputnikGameplayBuilder.Wire(nodes, byName, cam));
         Debug.Log("[SPUTNIK] " + SputnikCarBuilder.Replace());
         Debug.Log("[SPUTNIK] " + SputnikCoatBuilder.Build());   // the detailed wagon replaces the house file's car
+        Debug.Log("[SPUTNIK] " + SputnikHouseFixes.Build());    // desk mug, sink cut-out, sink water
         EditorSceneManager.SaveScene(scene, ScenePath);
         var list = EditorBuildSettings.scenes.Where(s => s.path != ScenePath).ToList();
         list.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
