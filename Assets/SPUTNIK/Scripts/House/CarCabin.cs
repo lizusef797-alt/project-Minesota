@@ -19,6 +19,8 @@ namespace Sputnik
         public Transform needle;                 // Wagon_Speed_Needle, points at Gauge_Speed_Zero at rest
         public Transform gaugeZero, gaugeHalf;   // Gauge_Speed_Zero / Gauge_Speed_Half
         public float sweepSeconds = 1.6f;
+        [Tooltip("Share of the full scale the needle reaches while pulling away ('Поехать').")]
+        public float driveFraction = 0.22f;
         [Header("Parts")]
         public Renderer instrumentFace;          // Wagon_Instrument_Face
         public Renderer radioDisplay;            // Wagon_Radio_Display_UV
@@ -46,7 +48,7 @@ namespace Sputnik
         HouseDeparture dep;
         Quaternion needleRest = Quaternion.identity, knobRest = Quaternion.identity;
         Vector3 needleAxis = Vector3.forward;
-        float sweepT = -1f;
+        float sweepT = -1f, driveT = -1f;
         Material faceOff, faceOn, lcdOff, lcdOn;
         Material[] headOff, headOn, tailOff, tailOn;
         readonly List<Material> made = new List<Material>();
@@ -157,6 +159,7 @@ namespace Sputnik
                     if (!Ignition) { Ignition = true; sweepT = 0f; ApplyGauges(); }   // key to ON: the needle sweeps
                     break;
                 case "started": Running = true; break;
+                case "drive": driveT = 0f; break;
                 case "card": if (Station >= 0) StartCoroutine(FadeRadio(2.5f)); break;
             }
         }
@@ -310,6 +313,15 @@ namespace Sputnik
                 float u = sweepT / Mathf.Max(0.1f, sweepSeconds);
                 if (u >= 1f) sweepT = -1f;
                 else a = MaxAngle * Mathf.SmoothStep(0f, 1f, u < 0.45f ? u / 0.45f : u < 0.55f ? 1f : (1f - u) / 0.45f);
+            }
+            else if (driveT >= 0f)
+            {
+                // pulling away: the needle climbs and wobbles a little on the road
+                driveT += Time.deltaTime;
+                float len = dep != null ? Mathf.Max(0.5f, dep.driveBeforeFade) : 3f;
+                float t = Time.time;
+                a = 2f + MaxAngle * driveFraction * Mathf.SmoothStep(0f, 1f, Mathf.Min(1.4f, driveT / len) / 1.4f)
+                    + 1.5f * (Mathf.PerlinNoise(t * 3f, 0.71f) - 0.5f);
             }
             else if (Running)
             {

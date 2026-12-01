@@ -5320,7 +5320,7 @@ MonoBehaviour:
   frontWallZ: -4.2
   fobRange: 14
   failedStarts: 2
-  idleBeforeFade: 2.5
+  driveBeforeFade: 3
   cardTitle: "35 \u043C\u0438\u043D\u0443\u0442 \u0441\u043F\u0443\u0441\u0442\u044F"
   holdTop: {x: 0.36, y: -0.4, z: 0.34}
   holdBlade: {x: -0.24, y: -0.16, z: 0.96}
@@ -15686,6 +15686,7 @@ MonoBehaviour:
   gaugeZero: {fileID: 9130112926761651021}
   gaugeHalf: {fileID: 6150479856418142140}
   sweepSeconds: 1.6
+  driveFraction: 0.22
   instrumentFace: {fileID: 4686696996769291764}
   radioDisplay: {fileID: 5670813873395031950}
   headlights: {fileID: 2798769725916708714}

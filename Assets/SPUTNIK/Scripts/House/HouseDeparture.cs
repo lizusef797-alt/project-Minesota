@@ -8,7 +8,8 @@ namespace Sputnik
     // Scene 01, step 6: out to the porch and off in the car.
     // Shovel by the front door (only after step 5 and with free hands) -> key fob opens the car (beep,
     // indicators blink twice) -> liftgate -> shovel onto the cargo floor -> liftgate closed -> driver's seat ->
-    // the engine catches on the third try -> fade to black, "35 минут спустя" (Endings.ShowCard).
+    // the engine catches on the third try -> "Поехать" (revs up, the speedometer climbs) -> fade to black,
+    // "35 минут спустя" (Endings.ShowCard).
     public class HouseDeparture : MonoBehaviour
     {
         public enum Spot { Shovel, Cargo, Seat }
@@ -26,7 +27,8 @@ namespace Sputnik
         public float fobRange = 14f;
         [Tooltip("Failed starts before the engine catches.")]
         public int failedStarts = 2;
-        public float idleBeforeFade = 2.5f;
+        [Tooltip("Seconds of pulling away (engine revs up, the needle climbs) before the fade.")]
+        public float driveBeforeFade = 3f;
         public string cardTitle = "35 минут спустя";
         [Header("Shovel in hand (camera space)")]
         public Vector3 holdTop = new Vector3(0.36f, -0.40f, 0.34f);       // end of the handle, below the bottom-right corner
@@ -42,12 +44,14 @@ namespace Sputnik
         public bool Seated { get; private set; }
         public bool EngineRunning { get; private set; }
         public int StartAttempts { get; private set; }
+        public bool Driving { get; private set; }
         public bool Done { get; private set; }
-        public bool Busy => busy || cranking;
-        public event Action<string> Progress;    // shovel, unlocked, stowed, seated, attempt, started, card
+        public bool Busy => busy || cranking || Driving;
+        public event Action<string> Progress;    // shovel, unlocked, stowed, seated, attempt, started, drive, card
 
         public const string FobLabel = "Открыть машину";
         public const string StartLabel = "Завести";
+        public const string DriveLabel = "Поехать";
 
         HingedOpenable driverDoor, liftgate;
         HingedOpenable[] carLocks = new HingedOpenable[0];
@@ -203,12 +207,13 @@ namespace Sputnik
             {
                 // the cabin control under the crosshair (radio, lights, glovebox) takes the button over "Завести"
                 var cab = CarCabin.I;
-                string cabin = cab != null && !cranking ? cab.FocusLabel : null;
-                string want = cabin ?? (cranking || EngineRunning ? null : StartLabel);
+                string cabin = cab != null && !cranking && !Driving ? cab.FocusLabel : null;
+                string want = cabin ?? (cranking || Driving ? null : EngineRunning ? DriveLabel : StartLabel);
                 if (mc.ActionShown != want)
                 {
                     if (want == null) mc.SetAction(null, null);
                     else if (cabin != null) mc.SetAction(want, cab.UseFocus);
+                    else if (want == DriveLabel) mc.SetAction(want, Drive);
                     else mc.SetAction(want, TryStart);
                 }
             }
@@ -461,9 +466,33 @@ namespace Sputnik
             EngineRunning = true;
             if (engineSrc) { engineSrc.clip = clIdle; engineSrc.loop = true; engineSrc.Play(); }
             Fire("started");
-            yield return new WaitForSeconds(idleBeforeFade);
-            Done = true; cranking = false;
+            cranking = false;
+            Toast("Завелась · можно ехать", 3f);
+        }
+
+        // "Поехать": the engine revs up, the speedometer climbs, then the fade and the card.
+        public void Drive()
+        {
+            if (!EngineRunning || Driving || Done || cranking || GameState.I == null || GameState.I.Mode != PlayMode.InCar) return;
+            StartCoroutine(DriveOff());
+        }
+
+        IEnumerator DriveOff()
+        {
+            Driving = true;
             if (MobileControls.I) MobileControls.I.SetAction(null, null);
+            Fire("drive");
+            float p0 = engineSrc ? engineSrc.pitch : 1f, v0 = engineSrc ? engineSrc.volume : 1f;
+            float len = Mathf.Max(0.5f, driveBeforeFade);
+            for (float t = 0f; t < len; t += Time.deltaTime)
+            {
+                // first gear: revs climb, ease off at the shift, then pull again
+                float u = t / len;
+                float rev = u < 0.55f ? Mathf.SmoothStep(0f, 1f, u / 0.55f) : Mathf.Lerp(0.55f, 0.9f, Mathf.SmoothStep(0f, 1f, (u - 0.55f) / 0.45f));
+                if (engineSrc) { engineSrc.pitch = p0 * (1f + 0.75f * rev); engineSrc.volume = v0 * (1f + 0.25f * rev); }
+                yield return null;
+            }
+            Done = true;
             if (Endings.I != null) Endings.I.ShowCard(cardTitle);
             Fire("card");
         }
