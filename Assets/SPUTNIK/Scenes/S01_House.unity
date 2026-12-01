@@ -4757,6 +4757,7 @@ GameObject:
   - component: {fileID: 1087367472}
   - component: {fileID: 1087367471}
   - component: {fileID: 1087367478}
+  - component: {fileID: 1087367479}
   m_Layer: 0
   m_Name: S01_Game
   m_TagString: Untagged
@@ -4877,6 +4878,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3236d51cdec40a4a8461ac9af00274e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sputnik.PhoneUI
+--- !u!114 &1087367479
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087367470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06fc71630a5650c45b88dc16eaae23e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sputnik.HouseGearUp
+  player: {fileID: 242730154}
+  keys: {fileID: 3077571676115989747}
+  compass: {fileID: 200710381365570631}
+  startDelay: 3
+  pocketSeconds: 0.3
 --- !u!1 &1114800211
 GameObject:
   m_ObjectHideFlags: 0

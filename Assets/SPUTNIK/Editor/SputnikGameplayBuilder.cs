@@ -149,6 +149,13 @@ public static class SputnikGameplayBuilder
         dir.player = pc; dir.shiftEnd = game;
         sys.AddComponent<ChatService>();
         sys.AddComponent<PhoneUI>();
+
+        // ---- scene 01 step 5: gear up (keys on the dining table, compass at the PC) ----
+        var gear = sys.AddComponent<HouseGearUp>();
+        gear.player = pc;
+        nodes.TryGetValue("CarKeys_Pickup", out gear.keys);
+        nodes.TryGetValue("Compass_Pickup", out gear.compass);
+        if (!gear.keys || !gear.compass) log.AppendLine("WARN: CarKeys_Pickup / Compass_Pickup not found");
         var deskGo = new GameObject("PC_Desktop");
         deskGo.transform.SetParent(sys.transform, false);
         var desk = deskGo.AddComponent<PcDesktop>();
