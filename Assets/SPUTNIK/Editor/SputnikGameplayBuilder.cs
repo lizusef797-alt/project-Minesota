@@ -157,6 +157,15 @@ public static class SputnikGameplayBuilder
         nodes.TryGetValue("Compass_Pickup", out gear.compass);
         if (!gear.keys || !gear.compass) log.AppendLine("WARN: CarKeys_Pickup / Compass_Pickup not found");
 
+        // ---- scene 01 step 6: shovel -> car (key fob, liftgate, driver's seat, engine) ----
+        var dep = sys.AddComponent<HouseDeparture>();
+        dep.player = pc;
+        nodes.TryGetValue("Shovel_Pickup", out dep.shovel);
+        nodes.TryGetValue("Wagon_Root", out dep.car);
+        nodes.TryGetValue("Mount_Cargo_Floor", out dep.cargoMount);
+        nodes.TryGetValue("Mount_Driver_Seat", out dep.driverSeat);
+        if (!dep.shovel || !dep.car || !dep.cargoMount || !dep.driverSeat) log.AppendLine("WARN: Shovel_Pickup / Wagon_Root / Mount_Cargo_Floor / Mount_Driver_Seat not found");
+
         // ---- endings: no reply to Sam within 1 house-clock hour -> "never went" ----
         sys.AddComponent<Endings>();
         var deskGo = new GameObject("PC_Desktop");

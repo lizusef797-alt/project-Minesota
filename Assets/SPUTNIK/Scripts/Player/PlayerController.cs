@@ -34,10 +34,13 @@ namespace Sputnik
         public float runStepVolume = 1.4f;
         [Header("Seated look limits")]
         public float seatedYawLimit = 75f, seatedPitchUp = 40f, seatedPitchDown = 55f;
+        [Header("Car seat look limits")]
+        public float carYawLimit = 70f, carPitchUp = 25f, carPitchDown = 40f;
 
         CharacterController cc;
         float yaw, pitch, vy;
         float seatYawOff, seatPitchOff;
+        Vector3 carEye; float carYaw, carPitch;
         Vector3 planarVel;
         float stepPhase, bobWeight; int lastStep;
         AudioClip[] steps;
@@ -106,6 +109,11 @@ namespace Sputnik
                     seatYawOff = Mathf.Clamp(seatYawOff + look.x, -seatedYawLimit, seatedYawLimit);
                     seatPitchOff = Mathf.Clamp(seatPitchOff - look.y, -seatedPitchUp, seatedPitchDown);
                     cam.transform.SetPositionAndRotation(seatedEye, Quaternion.Euler(seatedPitch + seatPitchOff, seatedYaw + seatYawOff, 0));
+                    break;
+                case PlayMode.InCar:
+                    seatYawOff = Mathf.Clamp(seatYawOff + look.x, -carYawLimit, carYawLimit);
+                    seatPitchOff = Mathf.Clamp(seatPitchOff - look.y, -carPitchUp, carPitchDown);
+                    cam.transform.SetPositionAndRotation(carEye, Quaternion.Euler(carPitch + seatPitchOff, carYaw + seatYawOff, 0));
                     break;
                 case PlayMode.Walking:
                     Walk(mc, look);
@@ -221,6 +229,17 @@ namespace Sputnik
             ResetRun();   // monitor framing depends on the camera FOV
             var p = MonitorPose();
             StartCoroutine(Blend(p.position, p.rotation, 1.1f, PlayMode.Desktop, false));
+        }
+
+        // Driver's seat (scene 01, step 6): the camera moves in, the body stays parked outside.
+        public void EnterCarSeat(Vector3 eye, float yawDeg, float pitchDeg, float dur)
+        {
+            if (busy) return;
+            seatYawOff = seatPitchOff = 0;
+            carEye = eye; carYaw = yawDeg; carPitch = pitchDeg;
+            cc.enabled = false;
+            planarVel = Vector3.zero; bobWeight = 0;
+            StartCoroutine(Blend(eye, Quaternion.Euler(pitchDeg, yawDeg, 0), dur, PlayMode.InCar, false));
         }
 
         void ResetRun()

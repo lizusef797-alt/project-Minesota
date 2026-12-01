@@ -20,7 +20,7 @@ namespace Sputnik
         {
             var mc = MobileControls.I;
             mc.ShowStick(m == PlayMode.MiniGame || m == PlayMode.Walking);
-            mc.ShowLook(m == PlayMode.MiniGame || m == PlayMode.Walking || m == PlayMode.Seated);
+            mc.ShowLook(m == PlayMode.MiniGame || m == PlayMode.Walking || m == PlayMode.Seated || m == PlayMode.InCar);
             mc.ShowFire(m == PlayMode.MiniGame);
             mc.ShowCrosshair(m == PlayMode.Walking);
             mc.ShowScreenTouch(m == PlayMode.Desktop);

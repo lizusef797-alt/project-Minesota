@@ -139,6 +139,7 @@ namespace Sputnik
         public string PromptFor(Spot s)
         {
             if (busy) return null;
+            if (HouseDeparture.I != null && HouseDeparture.I.ShovelHeld) return null;   // the shovel takes both hands
             switch (s)
             {
                 case Spot.Mug:

@@ -743,6 +743,9 @@ MonoBehaviour:
   seatedYawLimit: 75
   seatedPitchUp: 40
   seatedPitchDown: 55
+  carYawLimit: 70
+  carPitchUp: 25
+  carPitchDown: 40
 --- !u!143 &242730155
 CharacterController:
   m_ObjectHideFlags: 0
@@ -4759,6 +4762,7 @@ GameObject:
   - component: {fileID: 1087367478}
   - component: {fileID: 1087367479}
   - component: {fileID: 1087367480}
+  - component: {fileID: 1087367481}
   m_Layer: 0
   m_Name: S01_Game
   m_TagString: Untagged
@@ -4910,6 +4914,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sputnik.Endings
   samReplyDeadline: 3600
   fadeSeconds: 2.5
+--- !u!114 &1087367481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087367470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfaac5990aaeaa74396f8ab980b4e00f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sputnik.HouseDeparture
+  player: {fileID: 242730154}
+  shovel: {fileID: 6644724812128552252}
+  car: {fileID: 569491888355464895}
+  cargoMount: {fileID: 7518120083535342971}
+  driverSeat: {fileID: 4255992887194956818}
+  frontWallZ: -4.2
+  fobRange: 14
+  failedStarts: 2
+  idleBeforeFade: 2.5
+  cardTitle: "35 \u043C\u0438\u043D\u0443\u0442 \u0441\u043F\u0443\u0441\u0442\u044F"
+  holdTop: {x: 0.36, y: -0.4, z: 0.34}
+  holdBlade: {x: -0.24, y: -0.16, z: 0.96}
+  seatEyeHeight: 0.68
+  seatEyeBack: 0.08
+  seatPitch: 12
 --- !u!1 &1114800211
 GameObject:
   m_ObjectHideFlags: 0

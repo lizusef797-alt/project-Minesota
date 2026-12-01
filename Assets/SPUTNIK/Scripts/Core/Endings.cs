@@ -87,6 +87,28 @@ namespace Sputnik
             if (Triggered != null) Triggered(id);
         }
 
+        // Plain title card (not an ending, nothing is remembered): fade to black, title, restart / quit.
+        public void ShowCard(string title, string line = "")
+        {
+            if (Shown) return;
+            Shown = true; CardShown = true;
+            var gs = GameState.I;
+            if (gs != null) { gs.SetPaused(false); gs.SetMode(PlayMode.Final); }
+            if (PhoneUI.I != null) PhoneUI.I.Close();
+            if (MobileControls.I != null) MobileControls.I.ShowHud(false);
+
+            Build();
+            timeText.text = "";
+            titleText.text = title;
+            ((RectTransform)titleText.transform).anchoredPosition = new Vector2(0, 60);   // no time line above it
+            bodyText.text = line;
+            StartCoroutine(Play());
+        }
+
+        public bool CardShown { get; private set; }
+        public string ScreenTitle => titleText ? titleText.text : null;
+        public bool ButtonsReady => buttonsGroup && buttonsGroup.interactable;
+
         void Fill(Id id, string clock)
         {
             switch (id)

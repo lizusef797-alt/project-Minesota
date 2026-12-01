@@ -60,6 +60,8 @@ namespace Sputnik
         // ---------- public API used by gameplay ----------
         public void SetAction(string label, Action cb) { actOn = SetButton(actionBtn, actionLabel, label, cb, ref onAction); }
         public void SetSecondary(string label, Action cb) { secOn = SetButton(secondaryBtn, secondaryLabel, label, cb, ref onSecondary); }
+        public string ActionShown => actOn ? actionLabel.text : null;
+        public string SecondaryShown => secOn ? secondaryLabel.text : null;
         public void ShowStick(bool on) { stickArea.gameObject.SetActive(on); if (!on) ResetStick(); }
         public void ShowLook(bool on) { lookPad.gameObject.SetActive(on); }
         public void ShowFire(bool on) { fireBtn.gameObject.SetActive(on); if (!on) { FireHeld = false; touchFire = false; } }
