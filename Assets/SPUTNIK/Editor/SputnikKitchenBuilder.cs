@@ -332,7 +332,7 @@ public static class SputnikKitchenBuilder
         k.mugHome = Anchor(R, "A_MugHome", new Vector3(1.42f, counter, 3.29f), 60f);
         k.coffeeSpot = Anchor(R, "A_CoffeeSpot", new Vector3(1.75f, counter, 3.31f), 60f);
         k.teaSpot = Anchor(R, "A_TeaSpot", new Vector3(2.02f, counter, 3.32f), 60f);
-        k.prepSpot = Anchor(R, "A_Prep", new Vector3(-0.16f, counter, 3.315f), 0f);   // free granite between microwave and cutting board
+        k.prepSpot = Anchor(R, "A_Prep", new Vector3(0.235f, counter, 3.48f), 0f);   // free granite between the cutting board and the sink
         k.wrapperSpot = Anchor(R, "A_Wrapper", new Vector3(0.24f, counter, 3.29f), 35f);    // right of the cutting board, left of the sink
         k.turntable = Anchor(R, "A_Turntable", new Vector3(-0.61f, 0.953f, 3.54f), 0f);    // turntable glass top 0.952
         k.tablePlate = Anchor(R, "A_TablePlate", new Vector3(0.00f, table, 1.72f), 0f);      // placemats/tiles occupy z 1.3-1.5
@@ -391,7 +391,7 @@ public static class SputnikKitchenBuilder
         Spot(k, S("Spot_MugHome"), KitchenSnack.Spot.MugHome, k.mugHome.position + new Vector3(0f, 0.06f, 0f), new Vector3(0.15f, 0.12f, 0.15f));
         Spot(k, S("Spot_CoffeeSpot"), KitchenSnack.Spot.CoffeeSpot, k.coffeeSpot.position + new Vector3(0f, 0.06f, 0f), new Vector3(0.14f, 0.12f, 0.14f));
         Spot(k, S("Spot_TeaSpot"), KitchenSnack.Spot.TeaSpot, k.teaSpot.position + new Vector3(0f, 0.06f, 0f), new Vector3(0.14f, 0.12f, 0.14f));
-        Spot(k, S("Spot_Prep"), KitchenSnack.Spot.Prep, new Vector3(-0.06f, counter + 0.045f, 3.32f), new Vector3(0.44f, 0.09f, 0.22f));
+        Spot(k, S("Spot_Prep"), KitchenSnack.Spot.Prep, new Vector3(0.04f, counter + 0.045f, 3.42f), new Vector3(0.66f, 0.09f, 0.36f));
         Spot(k, S("Spot_TablePlate"), KitchenSnack.Spot.TablePlate, k.tablePlate.position + new Vector3(0f, 0.04f, 0f), new Vector3(0.28f, 0.08f, 0.28f));
         Spot(k, S("Spot_TableMug"), KitchenSnack.Spot.TableMug, k.tableMug.position + new Vector3(0f, 0.06f, 0f), new Vector3(0.16f, 0.12f, 0.16f));
         Spot(k, S("Spot_MicrowaveInside"), KitchenSnack.Spot.MicrowaveInside, k.turntable.position + new Vector3(0f, 0.1f, -0.01f), new Vector3(0.36f, 0.2f, 0.28f));

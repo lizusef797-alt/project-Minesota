@@ -12,7 +12,7 @@ namespace Sputnik
     // "35 минут спустя" (Endings.ShowCard).
     public class HouseDeparture : MonoBehaviour
     {
-        public enum Spot { Shovel, Cargo, Seat }
+        public enum Spot { Shovel, Cargo, Seat, Coat }
 
         public static HouseDeparture I { get; private set; }
 
@@ -23,6 +23,13 @@ namespace Sputnik
         public Transform driverSeat;             // Mount_Driver_Seat
         [Tooltip("World Z of the front wall: the player is outside (porch, yard) below it.")]
         public float frontWallZ = -4.2f;
+        public Transform coat;                   // Coat_Black on the hall peg rail (SputnikCoatBuilder)
+        // invisible gate just outside the front door: no going out without the coat (and a washed plate)
+        public Vector3 doorwayCenter = new Vector3(0.55f, 1.05f, -4.24f);
+        public Vector3 doorwaySize = new Vector3(1.0f, 2.1f, 0.06f);
+        // shovel resting on the cargo floor in Wagon_Root space: blade and handle end both on the deck (measured from the mesh)
+        public Vector3 stowLocalPos = new Vector3(0.1565f, 1.7262f, -0.5866f);
+        public Quaternion stowLocalRot = new Quaternion(0.44619f, -0.44619f, -0.54855f, 0.54855f);
         [Tooltip("Key fob range, metres from the car (horizontal).")]
         public float fobRange = 14f;
         [Tooltip("Failed starts before the engine catches.")]
@@ -59,17 +66,23 @@ namespace Sputnik
         Material[] signalOff; Material signalOn;
         Light[] signalLights = new Light[0];
         Renderer shovelRenderer;
-        Quaternion shovelRot0;
         Vector3 shovelLongLocal = Vector3.up;
         float topFromPivot = 0.43f;
         AudioSource handSrc, carSrc, engineSrc;
-        AudioClip clShovel, clStow, clChirp, clDoor, clCrankFail, clCrankCatch, clIdle;
+        AudioClip clRustle, clShovel, clStow, clChirp, clDoor, clCrankFail, clCrankCatch, clIdle;
         bool busy, cranking, outsideHint, nearHint;
+        BoxCollider doorway; float doorHintT = -99f;
+        const string CoatLabel = "Надеть пальто";
+
+        public bool CoatOn { get; private set; }
+        // going out needs the coat on and, once the sandwich is eaten, the plate washed
+        public bool CanLeave { get { var k = KitchenSnack.I; return CoatOn && (k == null || !k.FoodDone || k.PlateWashed); } }
+        static string LeaveBlock(bool coatOn) { return coatOn ? "Сначала помойте тарелку" : "На улице -3 °C · наденьте пальто, оно на вешалке у двери"; }
 
         void Awake()
         {
             I = this;
-            clShovel = DepartureSfx.Shovel(); clStow = DepartureSfx.Stow(); clChirp = DepartureSfx.Chirp();
+            clRustle = DepartureSfx.Rustle(); clShovel = DepartureSfx.Shovel(); clStow = DepartureSfx.Stow(); clChirp = DepartureSfx.Chirp();
             clDoor = DepartureSfx.Door(); clCrankFail = DepartureSfx.Crank(1.6f, false);
             clCrankCatch = DepartureSfx.Crank(1.0f, true); clIdle = DepartureSfx.Idle();
 
@@ -77,10 +90,15 @@ namespace Sputnik
             {
                 Spotify(shovel.gameObject, Spot.Shovel, 2.0f);
                 shovelRenderer = shovel.GetComponent<Renderer>();
-                shovelRot0 = shovel.rotation;
                 shovelLongLocal = Quaternion.Inverse(shovel.rotation) * Vector3.up;       // it stands upright by the door
                 if (shovelRenderer) topFromPivot = Mathf.Max(0.05f, shovelRenderer.bounds.max.y - shovel.position.y);
             }
+            if (!coat) { var cg = GameObject.Find("Coat_Black"); if (cg) coat = cg.transform; }
+            if (coat) Spotify(coat.gameObject, Spot.Coat, 2.2f);
+            var gate = new GameObject("Doorway_Gate");
+            gate.layer = 2;   // Ignore Raycast: never steals the interaction ray
+            gate.transform.position = doorwayCenter;
+            doorway = gate.AddComponent<BoxCollider>(); doorway.size = doorwaySize;
             if (car)
             {
                 foreach (var h in car.GetComponentsInChildren<HingedOpenable>(true))
@@ -175,6 +193,13 @@ namespace Sputnik
 
             var gear = HouseGearUp.I;
             Vector3 p = player.transform.position;
+            bool leave = CanLeave, inside = p.z > doorwayCenter.z;
+            if (doorway) doorway.enabled = !leave && inside;   // never shuts the player outside
+            if (!leave && inside && p.z < doorwayCenter.z + 0.9f && Mathf.Abs(p.x - doorwayCenter.x) < 0.9f && Time.time - doorHintT > 5f)
+            {
+                doorHintT = Time.time;
+                Toast(LeaveBlock(CoatOn), 3.5f);
+            }
             if (!outsideHint && gear != null && gear.Ready && !ShovelHeld && !ShovelStowed && p.z < frontWallZ)
             {
                 outsideHint = true;
@@ -231,7 +256,13 @@ namespace Sputnik
                     if (ShovelHeld || ShovelStowed || gear == null || !gear.Ready) return null;
                     var k = KitchenSnack.I;
                     if (k != null && k.HeldItem != KitchenSnack.Held.None) return "Руки заняты · оставьте " + HeldName(k.HeldItem);
+                    if (!CanLeave) return LeaveBlock(CoatOn);
                     return "Взять лопату";
+                case Spot.Coat:
+                    if (CoatOn || ShovelHeld) return null;
+                    var kc = KitchenSnack.I;
+                    if (kc != null && kc.HeldItem != KitchenSnack.Held.None) return "Руки заняты · оставьте " + HeldName(kc.HeldItem);
+                    return CoatLabel;
                 case Spot.Cargo:
                     if (!ShovelHeld || liftgate == null || !liftgate.IsOpen) return null;
                     return "Положить лопату";
@@ -252,6 +283,7 @@ namespace Sputnik
             {
                 case Spot.Shovel: return p == "Взять лопату";
                 case Spot.Seat: return p == "Сесть за руль";
+                case Spot.Coat: return p == CoatLabel;
                 default: return true;
             }
         }
@@ -274,7 +306,18 @@ namespace Sputnik
                 case Spot.Shovel: StartCoroutine(TakeShovel()); break;
                 case Spot.Cargo: StartCoroutine(StowShovel()); break;
                 case Spot.Seat: SitIn(); break;
+                case Spot.Coat: PutOnCoat(); break;
             }
+        }
+
+        // ---------- coat ----------
+        void PutOnCoat()
+        {
+            CoatOn = true;
+            if (coat) coat.gameObject.SetActive(false);
+            Play(handSrc, clRustle);
+            Toast("Пальто надето", 2.5f);
+            Fire("coat");
         }
 
         // ---------- shovel ----------
@@ -309,9 +352,9 @@ namespace Sputnik
             shovel.gameObject.SetActive(true);
             shovel.SetParent(car, true);
             Vector3 fromP = shovel.position; Quaternion fromR = shovel.rotation;
-            // lying flat across the cargo floor: long axis along the car's width, blade face down
-            Quaternion toR = Quaternion.Euler(90f, 0f, 0f) * Quaternion.FromToRotation(Vector3.up, Vector3.right) * shovelRot0;
-            Vector3 toP = RestPosition(toR);
+            // lying across the cargo floor, blade face down, tilted so the handle end rests on the deck too
+            Quaternion toR = car.rotation * stowLocalRot;
+            Vector3 toP = car.TransformPoint(stowLocalPos);
             for (float a = 0f; a < 1f; a += Time.deltaTime / 0.5f)
             {
                 float e = Mathf.SmoothStep(0f, 1f, a);
@@ -327,16 +370,6 @@ namespace Sputnik
             busy = false;
             Toast("Лопата в багажнике · закройте его и садитесь за руль", 4f);
             Fire("stowed");
-        }
-
-        // Pose that puts the shovel's bounds on the cargo floor, centred on the mount.
-        Vector3 RestPosition(Quaternion r)
-        {
-            Vector3 m = cargoMount.position;
-            shovel.SetPositionAndRotation(m, r);
-            if (!shovelRenderer) return m;
-            var b = shovelRenderer.bounds;
-            return m + new Vector3(m.x - b.center.x, m.y + 0.01f - b.min.y, m.z - b.center.z);
         }
 
         void SetShovelShadows(bool on)
@@ -535,6 +568,19 @@ namespace Sputnik
 
         static float Thud(float t, float hz, float decay) { return t < 0f ? 0f : Mathf.Sin(TAU * hz * t) * Mathf.Exp(-t * decay); }
         static float Ring(float t, float hz, float decay) { return t < 0f ? 0f : (Mathf.Sin(TAU * hz * t) + 0.35f * Mathf.Sin(TAU * hz * 2.76f * t)) * Mathf.Exp(-t * decay); }
+
+        // Coat taken off the peg and pulled on: a few soft fabric swishes.
+        public static AudioClip Rustle()
+        {
+            float lp = 0f;
+            return Make("rustle", 1.1f, t =>
+            {
+                float n = N(); lp += (n - lp) * 0.35f;
+                float env = Mathf.Exp(-Mathf.Pow((t - 0.15f) / 0.08f, 2f)) + 0.8f * Mathf.Exp(-Mathf.Pow((t - 0.45f) / 0.12f, 2f))
+                          + 0.6f * Mathf.Exp(-Mathf.Pow((t - 0.8f) / 0.1f, 2f));
+                return 0.4f * env * (0.6f * lp + 0.4f * (n - lp));
+            });
+        }
 
         // Shovel lifted off the porch boards: a short scrape and the blade ringing.
         public static AudioClip Shovel()

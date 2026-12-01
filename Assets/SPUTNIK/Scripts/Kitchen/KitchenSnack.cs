@@ -8,7 +8,7 @@ namespace Sputnik
     // Touch only: every step is the Action button (Interactor + KitchenSpot); sip / eat use the Secondary button.
     public class KitchenSnack : MonoBehaviour
     {
-        public enum Spot { Mug, MugHome, TeaSpot, CoffeeSpot, CoffeeMachine, TeaBags, Kettle, Sandwich0, Sandwich1, Prep, Plate, MicrowaveInside, MicrowavePanel, TableMug, TablePlate }
+        public enum Spot { Mug, MugHome, TeaSpot, CoffeeSpot, CoffeeMachine, TeaBags, Kettle, Sandwich0, Sandwich1, Prep, Plate, MicrowaveInside, MicrowavePanel, TableMug, TablePlate, Sink }
         public enum Drink { None, Tea, Coffee }
         public enum Held { None, Mug, Sandwich, Plate }
         public enum MugAt { Home, Hand, Tea, Coffee, Table }
@@ -74,6 +74,9 @@ namespace Sputnik
         public bool IsBusy => busy;
         public bool DrinkDone => drinkDone;
         public bool FoodDone => eaten;
+        public bool PlateWashed => washed;
+        public Vector3 sinkCenter = new Vector3(0.75f, 0.86f, 3.56f);   // basin of the kitchen sink (Meal preparation mesh)
+        bool washed;
         public bool Done => drinkDone && eaten;
         public bool Started => held != Held.None || mugAt != MugAt.Home || drink != Drink.None || chosen >= 0 || kettleState != KettleState.Cold;
         public string SecondaryLabel => secShown;
@@ -99,6 +102,16 @@ namespace Sputnik
             if (coffeeStream) coffeeStream.gameObject.SetActive(false);
             if (microwaveLight) microwaveLight.enabled = false;
             if (kettleLamp && lampOff) kettleLamp.sharedMaterial = lampOff;
+            MakeSinkSpot();
+        }
+
+        void MakeSinkSpot()
+        {
+            var go = new GameObject("Spot_Sink");
+            go.transform.SetParent(transform, true);
+            go.transform.position = sinkCenter;
+            var bc = go.AddComponent<BoxCollider>(); bc.isTrigger = true; bc.size = new Vector3(0.6f, 0.3f, 0.42f);
+            var sp = go.AddComponent<KitchenSpot>(); sp.snack = this; sp.id = Spot.Sink;
         }
 
         void Start()
@@ -181,9 +194,12 @@ namespace Sputnik
                     }
                     return held == Held.Plate ? "Поставить тарелку" : null;
                 case Spot.Plate:
-                    if (held != Held.None || !onPlate || eaten) return null;
+                    if (held != Held.None || !onPlate || washed) return null;
                     if (plateAt == PlateAt.Microwave && !heated && heatStarted) return "Разогрев не закончен";
                     return heated && plateAt == PlateAt.Microwave ? "Забрать тарелку" : "Взять тарелку";
+                case Spot.Sink:
+                    if (held != Held.Plate || !eaten || washed) return null;
+                    return "Помыть тарелку";
                 case Spot.MicrowaveInside:
                     if (held != Held.Plate || heated) return null;
                     return MicrowaveOpen ? "Поставить в микроволновку" : null;
@@ -271,6 +287,7 @@ namespace Sputnik
                     break;
                 case Spot.MicrowaveInside: PutPlate(turntable, PlateAt.Microwave); break;
                 case Spot.TablePlate: PutPlate(tablePlate, PlateAt.Table); break;
+                case Spot.Sink: StartCoroutine(Wash()); break;
                 case Spot.MicrowavePanel:
                     heatStarted = true; heatRunning = true;
                     if (microwaveLight) microwaveLight.enabled = true;
@@ -388,8 +405,31 @@ namespace Sputnik
             for (float t = 0; t < 1f; t += Time.deltaTime / 0.3f) { plate.localPosition = Vector3.Lerp(b, a, Mathf.SmoothStep(0, 1, t)); yield return null; }
             plate.localPosition = a;
             eaten = true;
-            Toast("Сэндвич " + sandwichNames[Mathf.Clamp(chosen, 0, 1)] + " съеден", 2.5f);
+            Toast("Сэндвич " + sandwichNames[Mathf.Clamp(chosen, 0, 1)] + " съеден · тарелку — в раковину", 3f);
             Report("food");
+            busy = false; secDirty = true;
+        }
+
+        // Plate held under the tap: crumbs rinsed off, then it goes back on the counter by the sink, clean.
+        IEnumerator Wash()
+        {
+            busy = true; secDirty = true;
+            if (handSrc && clPour) handSrc.PlayOneShot(clPour, 0.8f);
+            Vector3 a = holdPlate, b = holdPlate + new Vector3(0f, -0.06f, 0.06f);
+            Quaternion ra = plate.localRotation;
+            for (float t = 0f; t < 1f; t += Time.deltaTime / 2.2f)
+            {
+                float e = Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, t * 4f)) * Mathf.SmoothStep(0f, 1f, Mathf.Min(1f, (1f - t) * 4f));
+                plate.localPosition = Vector3.Lerp(a, b, e);
+                plate.localRotation = ra * Quaternion.Euler(e * 12f * Mathf.Sin(t * 30f), 0f, e * 35f);
+                if (t > 0.3f && crumbs && crumbs.activeSelf) crumbs.SetActive(false);
+                yield return null;
+            }
+            if (crumbs) crumbs.SetActive(false);
+            plate.localPosition = a; plate.localRotation = ra;
+            washed = true;
+            PutPlate(prepSpot, PlateAt.Prep);
+            Toast("Тарелка вымыта", 2.5f);
             busy = false; secDirty = true;
         }
 
