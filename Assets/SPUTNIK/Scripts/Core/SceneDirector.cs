@@ -22,7 +22,7 @@ namespace Sputnik
             mc.ShowStick(m == PlayMode.MiniGame || m == PlayMode.Walking);
             mc.ShowLook(m == PlayMode.MiniGame || m == PlayMode.Walking || m == PlayMode.Seated || m == PlayMode.InCar);
             mc.ShowFire(m == PlayMode.MiniGame);
-            mc.ShowCrosshair(m == PlayMode.Walking);
+            mc.ShowCrosshair(m == PlayMode.Walking || m == PlayMode.InCar);   // in the car it aims at the radio, lights, glovebox
             mc.ShowScreenTouch(m == PlayMode.Desktop);
             switch (m)
             {

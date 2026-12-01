@@ -201,10 +201,15 @@ namespace Sputnik
 
             if (gs.Mode == PlayMode.InCar && Seated && !Done)
             {
-                string want = cranking || EngineRunning ? null : StartLabel;
+                // the cabin control under the crosshair (radio, lights, glovebox) takes the button over "Завести"
+                var cab = CarCabin.I;
+                string cabin = cab != null && !cranking ? cab.FocusLabel : null;
+                string want = cabin ?? (cranking || EngineRunning ? null : StartLabel);
                 if (mc.ActionShown != want)
                 {
-                    if (want != null) mc.SetAction(want, TryStart); else mc.SetAction(null, null);
+                    if (want == null) mc.SetAction(null, null);
+                    else if (cabin != null) mc.SetAction(want, cab.UseFocus);
+                    else mc.SetAction(want, TryStart);
                 }
             }
         }

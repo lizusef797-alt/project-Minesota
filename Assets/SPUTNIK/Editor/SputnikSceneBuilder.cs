@@ -182,6 +182,7 @@ public static class SputnikSceneBuilder
         vol.isGlobal = true; vol.sharedProfile = profile;
 
         Debug.Log("[SPUTNIK] " + SputnikGameplayBuilder.Wire(nodes, byName, cam));
+        Debug.Log("[SPUTNIK] " + SputnikCarBuilder.Replace());   // the detailed wagon replaces the house file's car
         EditorSceneManager.SaveScene(scene, ScenePath);
         var list = EditorBuildSettings.scenes.Where(s => s.path != ScenePath).ToList();
         list.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
