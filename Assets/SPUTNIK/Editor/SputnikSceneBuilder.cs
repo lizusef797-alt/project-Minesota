@@ -21,6 +21,9 @@ public static class SputnikSceneBuilder
     public static float AreaScale = 1f / 9.87f;
     public static float Exposure = 1f;
 
+    // Blender nodes not used in the game.
+    static readonly string[] RemovedNodes = { "Phone_Handset", "Use_Phone" };
+
     [MenuItem("SPUTNIK/Rebuild Scene S01")]
     public static void Build()
     {
@@ -38,6 +41,15 @@ public static class SputnikSceneBuilder
         var all = house.GetComponentsInChildren<Transform>(true).ToList();
         var nodes = new Dictionary<string, Transform>();
         foreach (var t in all) if (!nodes.ContainsKey(t.name)) nodes[t.name] = t;
+
+        // Phone lives in the pocket (PhoneUI), so the desk handset and its use marker are removed.
+        foreach (var n in RemovedNodes)
+        {
+            if (!nodes.TryGetValue(n, out var gone)) continue;
+            all.RemoveAll(x => x.IsChildOf(gone));
+            foreach (var k in nodes.Where(kv => kv.Value.IsChildOf(gone)).Select(kv => kv.Key).ToList()) nodes.Remove(k);
+            Object.DestroyImmediate(gone.gameObject);
+        }
 
         int colliders = 0, lods = 0, statics = 0;
         foreach (var t in all)
