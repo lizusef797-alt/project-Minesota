@@ -193,6 +193,7 @@ namespace Sputnik
         {
             var gs = GameState.I; var mc = MobileControls.I;
             if (gs == null || mc == null || !player) return;
+            if (Driving && !Done) Rumble();
 
             var gear = HouseGearUp.I; var k = KitchenSnack.I;
             bool fob = gs.Mode == PlayMode.Walking && !gs.Paused && !busy && !player.Busy && !Unlocked
@@ -477,6 +478,22 @@ namespace Sputnik
             StartCoroutine(DriveOff());
         }
 
+        float driveU;
+
+        // Pulling away: the head tips back with the first pull, then the road rumbles harder as speed builds.
+        // Applied after PlayerController.Update has set the seat pose this frame, so nothing accumulates.
+        void Rumble()
+        {
+            if (!player.cam || GameState.I.Mode != PlayMode.InCar) return;
+            float t = Time.time, amp = 0.6f + 1.2f * driveU;   // degrees
+            float pull = -1.2f * Mathf.Sin(Mathf.PI * Mathf.Min(1f, driveU * 2.5f));
+            var c = player.cam.transform;
+            c.rotation = c.rotation * Quaternion.Euler(
+                pull + amp * (Mathf.PerlinNoise(t * 9f, 0.1f) - 0.5f),
+                amp * (Mathf.PerlinNoise(0.3f, t * 7f) - 0.5f),
+                0.6f * amp * (Mathf.PerlinNoise(t * 6f, 0.9f) - 0.5f));
+        }
+
         IEnumerator DriveOff()
         {
             Driving = true;
@@ -487,7 +504,7 @@ namespace Sputnik
             for (float t = 0f; t < len; t += Time.deltaTime)
             {
                 // first gear: revs climb, ease off at the shift, then pull again
-                float u = t / len;
+                float u = t / len; driveU = u;
                 float rev = u < 0.55f ? Mathf.SmoothStep(0f, 1f, u / 0.55f) : Mathf.Lerp(0.55f, 0.9f, Mathf.SmoothStep(0f, 1f, (u - 0.55f) / 0.45f));
                 if (engineSrc) { engineSrc.pitch = p0 * (1f + 0.75f * rev); engineSrc.volume = v0 * (1f + 0.25f * rev); }
                 yield return null;
