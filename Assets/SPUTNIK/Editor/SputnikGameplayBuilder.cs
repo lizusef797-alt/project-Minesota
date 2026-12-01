@@ -35,6 +35,15 @@ public static class SputnikGameplayBuilder
             if (!t.TryGetComponent<HingedOpenable>(out var h)) h = t.gameObject.AddComponent<HingedOpenable>();
             h.worldAxis = BlenderSpace.Point(axisB).normalized;
             h.openAngle = -angB;               // mirror Blender (right-handed) -> Unity (left-handed)
+            // These S01 leaves are modelled open. Their closed latch edges all point along house +X.
+            if (rec.name == "D_Bathroom" || rec.name == "D_Utility" || rec.name == "D_Bedroom")
+            {
+                var leaf = t.GetComponent<MeshRenderer>();
+                var openDirection = Vector3.ProjectOnPlane(leaf.bounds.center - t.position, h.worldAxis);
+                var closedDirection = t.parent.right;
+                h.openAngle = Mathf.Round(Vector3.SignedAngle(closedDirection, openDirection, h.worldAxis));
+                h.startsOpen = true;
+            }
             h.maxDistance = rec.name.StartsWith("Wagon") ? 2.4f : 2.0f;
             foreach (var mf in t.GetComponentsInChildren<MeshFilter>(true))
                 if (mf.sharedMesh && !mf.GetComponent<Collider>()) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;

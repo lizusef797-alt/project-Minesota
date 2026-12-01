@@ -8,6 +8,8 @@ namespace Sputnik
         [Tooltip("World-space hinge axis (Unity space) at build time.")]
         public Vector3 worldAxis = Vector3.up;
         public float openAngle = -90f;
+        [Tooltip("The scene transform shows the fully open pose.")]
+        public bool startsOpen;
         public float speed = 140f;
         public string openLabel = "Открыть", closeLabel = "Закрыть";
         public bool locked;
@@ -24,6 +26,11 @@ namespace Sputnik
         {
             closedLocal = transform.localRotation;
             localAxis = Quaternion.Inverse(transform.rotation) * worldAxis.normalized;
+            if (startsOpen)
+            {
+                angle = target = openAngle;
+                closedLocal *= Quaternion.AngleAxis(-openAngle, localAxis);
+            }
         }
 
         public override string Prompt => locked ? lockedLabel : (IsOpen ? closeLabel : openLabel);

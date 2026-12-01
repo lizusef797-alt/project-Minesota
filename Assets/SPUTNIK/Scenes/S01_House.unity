@@ -50904,7 +50904,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sputnik.HingedOpenable
   maxDistance: 2
   worldAxis: {x: -0, y: 1, z: -0}
-  openAngle: 90
+  openAngle: 83
+  startsOpen: 1
   speed: 140
   openLabel: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"
   closeLabel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
@@ -65996,7 +65997,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sputnik.HingedOpenable
   maxDistance: 2
   worldAxis: {x: -0, y: 1, z: -0}
-  openAngle: 90
+  openAngle: 83
+  startsOpen: 1
   speed: 140
   openLabel: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"
   closeLabel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
@@ -70206,7 +70208,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Sputnik.HingedOpenable
   maxDistance: 2
   worldAxis: {x: -0, y: 1, z: -0}
-  openAngle: 90
+  openAngle: -83
+  startsOpen: 1
   speed: 140
   openLabel: "\u041E\u0442\u043A\u0440\u044B\u0442\u044C"
   closeLabel: "\u0417\u0430\u043A\u0440\u044B\u0442\u044C"
