@@ -274,6 +274,7 @@ namespace Sputnik
             SetShovelShadows(false);
             Play(handSrc, clShovel);
             shovel.SetParent(player.cam.transform, true);
+            HeldItemView.Hold(player.cam, shovel.gameObject, true);      // drawn over the world: no clipping into walls or the car
             Vector3 lp0 = shovel.localPosition; Quaternion lr0 = shovel.localRotation;
             Vector3 blade = holdBlade.normalized;
             Quaternion lr1 = Quaternion.FromToRotation(shovelLongLocal, -blade);    // the handle end points back up to the hand
@@ -304,9 +305,11 @@ namespace Sputnik
             {
                 float e = Mathf.SmoothStep(0f, 1f, a);
                 shovel.SetPositionAndRotation(Vector3.Lerp(fromP, toP, e), Quaternion.Slerp(fromR, toR, e));
+                if (a >= 0.5f) HeldItemView.Hold(player.cam, shovel.gameObject, false);   // back into the world halfway down
                 yield return null;
             }
             shovel.SetPositionAndRotation(toP, toR);
+            HeldItemView.Hold(player.cam, shovel.gameObject, false);
             SetShovelShadows(true);
             ShovelHeld = false; ShovelStowed = true;
             Play(carSrc, clStow);
