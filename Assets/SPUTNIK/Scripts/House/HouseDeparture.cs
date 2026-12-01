@@ -355,11 +355,20 @@ namespace Sputnik
             // lying across the cargo floor, blade face down, tilted so the handle end rests on the deck too
             Quaternion toR = car.rotation * stowLocalRot;
             Vector3 toP = car.TransformPoint(stowLocalPos);
-            for (float a = 0f; a < 1f; a += Time.deltaTime / 0.5f)
+            // carried in over the bumper, then lowered straight down onto the deck: it never hangs in the air or
+            // shows through the bodywork (back into the world layer early, before it reaches the car)
+            Vector3 aboveP = toP + Vector3.up * 0.32f;
+            for (float a = 0f; a < 1f; a += Time.deltaTime / 0.4f)
             {
                 float e = Mathf.SmoothStep(0f, 1f, a);
-                shovel.SetPositionAndRotation(Vector3.Lerp(fromP, toP, e), Quaternion.Slerp(fromR, toR, e));
-                if (a >= 0.5f) HeldItemView.Hold(player.cam, shovel.gameObject, false);   // back into the world halfway down
+                shovel.SetPositionAndRotation(Vector3.Lerp(fromP, aboveP, e), Quaternion.Slerp(fromR, toR, e));
+                if (a >= 0.3f) HeldItemView.Hold(player.cam, shovel.gameObject, false);
+                yield return null;
+            }
+            HeldItemView.Hold(player.cam, shovel.gameObject, false);
+            for (float a = 0f; a < 1f; a += Time.deltaTime / 0.28f)
+            {
+                shovel.SetPositionAndRotation(Vector3.Lerp(aboveP, toP, a * a), toR);
                 yield return null;
             }
             shovel.SetPositionAndRotation(toP, toR);

@@ -303,10 +303,12 @@ namespace Sputnik
             t.SetParent(player.cam.transform, false);
             t.localPosition = local; t.localRotation = rot;
             t.gameObject.SetActive(Mode == PlayMode.Walking);
+            HeldItemView.Hold(player.cam, t.gameObject, true);   // drawn over the world: no sinking into the microwave, counter or walls
         }
 
         void Put(Transform t, Transform anchor)
         {
+            HeldItemView.Hold(player.cam, t.gameObject, false);
             t.SetParent(transform, true);
             t.SetPositionAndRotation(anchor.position, anchor.rotation);
             t.gameObject.SetActive(true);
@@ -336,6 +338,7 @@ namespace Sputnik
         void PlaceOnPlate()
         {
             var sw = sandwiches[chosen];
+            HeldItemView.Hold(player.cam, sw.gameObject, false);   // the food goes back into the world, onto the plate
             food = sw.Find("Food");
             if (food)
             {

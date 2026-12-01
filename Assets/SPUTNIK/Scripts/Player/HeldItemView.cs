@@ -4,7 +4,7 @@ using UnityEngine.Rendering.Universal;
 
 namespace Sputnik
 {
-    // Things carried in hand (the shovel) are drawn by a URP overlay camera on their own layer: after the world and
+    // Things carried in hand (the shovel; the mug, plate and sandwich in the kitchen) are drawn by a URP overlay camera on their own layer: after the world and
     // on a cleared depth buffer, so they never sink into walls, doors or the car.
     // The overlay camera runs only while something is held. For that time post-processing moves from the main camera
     // to the overlay (URP applies it once, on the last camera of a stack), so the picture looks the same.
@@ -16,7 +16,7 @@ namespace Sputnik
         Camera main, overlay;
         UniversalAdditionalCameraData mainData, overlayData;
         bool mainPost;
-        readonly Dictionary<GameObject, int[]> held = new Dictionary<GameObject, int[]>();
+        readonly Dictionary<GameObject, Dictionary<Transform, int>> held = new Dictionary<GameObject, Dictionary<Transform, int>>();
 
         public bool OverlayOn => overlay && overlay.enabled;
         public Camera Overlay => overlay;
@@ -70,18 +70,20 @@ namespace Sputnik
         {
             if (on && !held.ContainsKey(go))
             {
-                var ts = go.GetComponentsInChildren<Transform>(true);
-                var layers = new int[ts.Length];
-                for (int i = 0; i < ts.Length; i++) { layers[i] = ts[i].gameObject.layer; ts[i].gameObject.layer = Layer; }
+                var layers = new Dictionary<Transform, int>();
+                foreach (var t in go.GetComponentsInChildren<Transform>(true)) { layers[t] = t.gameObject.layer; t.gameObject.layer = Layer; }
                 held[go] = layers;
             }
             else if (!on)
             {
-                int[] layers;
+                Dictionary<Transform, int> layers;
                 if (held.TryGetValue(go, out layers))
                 {
-                    var ts = go.GetComponentsInChildren<Transform>(true);
-                    for (int i = 0; i < ts.Length && i < layers.Length; i++) ts[i].gameObject.layer = layers[i];
+                    // children that left while held get their own layer back; ones that arrived take the root's
+                    int rootLayer = layers.ContainsKey(go.transform) ? layers[go.transform] : 0;
+                    foreach (var kv in layers) if (kv.Key && kv.Key.gameObject.layer == Layer) kv.Key.gameObject.layer = kv.Value;
+                    foreach (var t in go.GetComponentsInChildren<Transform>(true))
+                        if (t.gameObject.layer == Layer && !layers.ContainsKey(t)) t.gameObject.layer = rootLayer;
                     held.Remove(go);
                 }
             }

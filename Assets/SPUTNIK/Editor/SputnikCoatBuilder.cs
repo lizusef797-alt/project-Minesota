@@ -45,8 +45,8 @@ public static class SputnikCoatBuilder
         var railMats = new List<Material>(); foreach (var s in keep) railMats.Add(mats[s]);
         var coatMats = new List<Material>();
         foreach (var s in coat)
-            coatMats.Add(mats[s].name == "Moss" ? Mat("Coat_Black", mats[s], new Color(0.035f, 0.035f, 0.04f), 0.18f)
-                                              : Mat("Coat_Black_Placket", mats[s], new Color(0.07f, 0.07f, 0.075f), 0.3f));
+            coatMats.Add(mats[s].name == "Moss" ? Mat("Coat_Black", mats[s], new Color(0.012f, 0.012f, 0.013f), 0.1f)
+                                              : Mat("Coat_Black_Placket", mats[s], new Color(0.03f, 0.03f, 0.032f), 0.22f));
 
         mf.sharedMesh = railMesh;
         mr.sharedMaterials = railMats.ToArray();
@@ -134,6 +134,8 @@ public static class SputnikCoatBuilder
         if (m.HasProperty("_Color")) m.SetColor("_Color", c);
         if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", smooth);
         if (m.HasProperty("_EmissionColor")) m.SetColor("_EmissionColor", Color.black);
+        // no sky reflections: they tinted the near-black wool green-grey under the hall light
+        if (m.HasProperty("_EnvironmentReflections")) { m.SetFloat("_EnvironmentReflections", 0f); m.EnableKeyword("_ENVIRONMENTREFLECTIONS_OFF"); }
         EditorUtility.SetDirty(m);
         return m;
     }
