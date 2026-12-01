@@ -156,6 +156,9 @@ public static class SputnikGameplayBuilder
         nodes.TryGetValue("CarKeys_Pickup", out gear.keys);
         nodes.TryGetValue("Compass_Pickup", out gear.compass);
         if (!gear.keys || !gear.compass) log.AppendLine("WARN: CarKeys_Pickup / Compass_Pickup not found");
+
+        // ---- endings: no reply to Sam within 1 house-clock hour -> "never went" ----
+        sys.AddComponent<Endings>();
         var deskGo = new GameObject("PC_Desktop");
         deskGo.transform.SetParent(sys.transform, false);
         var desk = deskGo.AddComponent<PcDesktop>();

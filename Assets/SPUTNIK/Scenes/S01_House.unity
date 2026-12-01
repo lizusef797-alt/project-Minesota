@@ -4758,6 +4758,7 @@ GameObject:
   - component: {fileID: 1087367471}
   - component: {fileID: 1087367478}
   - component: {fileID: 1087367479}
+  - component: {fileID: 1087367480}
   m_Layer: 0
   m_Name: S01_Game
   m_TagString: Untagged
@@ -4895,6 +4896,20 @@ MonoBehaviour:
   compass: {fileID: 200710381365570631}
   startDelay: 3
   pocketSeconds: 0.3
+--- !u!114 &1087367480
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1087367470}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1abfb2f23a492824fbaad10b7908b3b5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Sputnik.Endings
+  samReplyDeadline: 3600
+  fadeSeconds: 2.5
 --- !u!1 &1114800211
 GameObject:
   m_ObjectHideFlags: 0

@@ -42,6 +42,7 @@ namespace Sputnik
         public void SetPaused(bool p)
         {
             if (p == Paused) return;
+            if (p && Mode == PlayMode.Final) return;          // the ending screen has its own buttons
             Paused = p;
             Time.timeScale = p ? 0f : 1f;
             AudioListener.pause = p;
