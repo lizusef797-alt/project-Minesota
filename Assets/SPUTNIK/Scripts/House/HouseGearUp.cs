@@ -109,7 +109,7 @@ namespace Sputnik
 
         void OnMode(PlayMode old, PlayMode m)
         {
-            // after the kitchen's own toast on the same mode change
+            // short delay: lands after any other toast of the same mode change (the kitchen stays quiet while this step is active)
             if (active && !ready && m == PlayMode.Walking && old != PlayMode.Walking) hintIn = 0.6f;
         }
 

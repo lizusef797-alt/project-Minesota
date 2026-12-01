@@ -484,7 +484,7 @@ namespace Sputnik
                 }
 
                 bool now = kitchenZone.Contains(player.cam.transform.position);
-                if (now && !inZone)
+                if (now && !inZone && !HintsMuted)
                 {
                     if (!everEntered && !Started) Toast("Кухня · чай или кофе, сэндвич в холодильнике", 3.5f);
                     else if (Started && !Done) { var h = NextHint; if (h != null) Toast(h, 4f); }
@@ -498,7 +498,7 @@ namespace Sputnik
         {
             secDirty = true; secShown = null;
             var t = HeldTransform; if (t) t.gameObject.SetActive(m == PlayMode.Walking);
-            if (m == PlayMode.Walking && old != PlayMode.Walking && Started && !Done)
+            if (m == PlayMode.Walking && old != PlayMode.Walking && Started && !Done && !HintsMuted)
             {
                 var h = NextHint; if (h != null) Toast(h, 4f);
             }
@@ -514,6 +514,10 @@ namespace Sputnik
                 return null;
             }
         }
+
+        // Once step 5 (HouseGearUp) has started, its hints own the toast: the snack (now optional) stops nagging.
+        // Feedback toasts (drink finished, coffee ready, sandwich eaten) are not affected.
+        bool HintsMuted => HouseGearUp.I != null && HouseGearUp.I.Active;
 
         // What is left to do, for the toast when the player comes back to an unfinished snack.
         public string NextHint

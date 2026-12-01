@@ -24,6 +24,14 @@ public static class SputnikSceneBuilder
     // Blender nodes not used in the game.
     static readonly string[] RemovedNodes = { "Phone_Handset", "Use_Phone" };
 
+    // Parts of merged Blender props removed by material: the full cup of coffee on the coffee table
+    // duplicated the kitchen mug the player carries.
+    static readonly Dictionary<string, string[]> StrippedParts = new Dictionary<string, string[]>
+    {
+        { "Coffee table objects", new[] { "Tile", "Coffee" } },
+    };
+    const string StrippedDir = "Assets/SPUTNIK/Models/Stripped";
+
     [MenuItem("SPUTNIK/Rebuild Scene S01")]
     public static void Build()
     {
@@ -50,6 +58,8 @@ public static class SputnikSceneBuilder
             foreach (var k in nodes.Where(kv => kv.Value.IsChildOf(gone)).Select(kv => kv.Key).ToList()) nodes.Remove(k);
             Object.DestroyImmediate(gone.gameObject);
         }
+
+        Debug.Log("[SPUTNIK] " + StripParts(nodes));
 
         int colliders = 0, lods = 0, statics = 0;
         foreach (var t in all)
@@ -177,6 +187,44 @@ public static class SputnikSceneBuilder
         list.Insert(0, new EditorBuildSettingsScene(ScenePath, true));
         EditorBuildSettings.scenes = list.ToArray();
         Debug.Log($"[SPUTNIK] Scene built: nodes {all.Count}, static {statics}, colliders {colliders}, lods {lods}, lights {lights}");
+    }
+
+    // Replaces the mesh of every StrippedParts node with a copy without the submeshes of the listed materials
+    // (saved under StrippedDir). Vertices are kept as is, so lightmap UVs stay valid. Safe to re-run.
+    public static string StripParts(Dictionary<string, Transform> nodes)
+    {
+        var report = new List<string>();
+        foreach (var kv in StrippedParts)
+        {
+            if (!nodes.TryGetValue(kv.Key, out var t)) { report.Add(kv.Key + ": missing"); continue; }
+            var mf = t.GetComponent<MeshFilter>();
+            var mr = t.GetComponent<MeshRenderer>();
+            if (!mf || !mr || !mf.sharedMesh) { report.Add(kv.Key + ": no mesh"); continue; }
+            var src = mf.sharedMesh;
+            var mats = mr.sharedMaterials;
+            var keep = new List<int>();
+            for (int s = 0; s < src.subMeshCount; s++)
+                if (s >= mats.Length || !mats[s] || System.Array.IndexOf(kv.Value, mats[s].name) < 0) keep.Add(s);
+            if (keep.Count == src.subMeshCount) { report.Add(kv.Key + ": already stripped"); continue; }
+
+            var mesh = Object.Instantiate(src);
+            mesh.name = src.name + " (stripped)";
+            mesh.subMeshCount = keep.Count;
+            for (int i = 0; i < keep.Count; i++) mesh.SetTriangles(src.GetTriangles(keep[i]), i, false);
+            mesh.RecalculateBounds();
+
+            Directory.CreateDirectory(StrippedDir);
+            string path = StrippedDir + "/" + src.name + ".asset";
+            var asset = AssetDatabase.LoadAssetAtPath<Mesh>(path);
+            if (asset) { EditorUtility.CopySerialized(mesh, asset); Object.DestroyImmediate(mesh); }
+            else { AssetDatabase.CreateAsset(mesh, path); asset = mesh; }
+            AssetDatabase.SaveAssets();
+
+            mf.sharedMesh = asset;
+            mr.sharedMaterials = keep.Where(s => s < mats.Length).Select(s => mats[s]).ToArray();
+            report.Add(kv.Key + ": -" + (src.subMeshCount - keep.Count) + " parts");
+        }
+        return "stripped " + string.Join(", ", report);
     }
 
     static bool IsMoving(Transform t, Dictionary<string, ObjectRecord> byName)
