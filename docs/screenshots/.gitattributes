@@ -1,0 +1,2 @@
+# Keep the small README previews available directly from Git.
+*.jpg -filter -diff -merge -text

@@ -2,7 +2,9 @@
 
 Project Minesota is a first-person narrative game built in Unity. Late one night, Sam sends you an archive clipping about an old survey station. A photo places it at the south end of Miller Road, but the road on today's map ends in a residential neighborhood. Your first lead is on the computer at home. The next one takes you out onto the road.
 
-![The headlights of a station wagon pick out a sign for Pine Bend gas and food on Miller Road at night.](chapter_2/Documentation/Frames/02b-pine-bend-sign.jpg)
+![The lights under the Northline gas station canopy reflect off the wet pavement at Pine Bend.](docs/screenshots/pine-bend-station.jpg)
+
+*The Northline station at Pine Bend, as seen in the chapter’s environment render.*
 
 ## The two chapters
 
@@ -10,6 +12,18 @@ Project Minesota is a first-person narrative game built in Unity. Late one night
 - **Pine Bend.** Tune in to Pine Bend 91.7 FM on the night drive along Miller Road. When the fuel light comes on, pull in at the station and work the pump by hand. Back on the road, watch the tree line. [Gameplay screenshots](chapter_2/Documentation/Playtest.md)
 
 The in-game dialogue and on-screen prompts are in Russian.
+
+## Inside the game
+
+| The House · Sam's message arrives at this desk | Pine Bend · The turnoff from Miller Road |
+| --- | --- |
+| ![A desk lamp lights the keyboard and monitor in the home office, with the station wagon visible through the blinds.](docs/screenshots/house-desk.jpg) | ![From the driver's seat, the headlights pick out a sign for gas and food at Pine Bend.](docs/screenshots/miller-road.jpg) |
+
+| Refueling the wagon | A deer steps into the headlights |
+| --- | --- |
+| ![Beside the station wagon, the player can see the green pump nozzle in the fuel filler.](docs/screenshots/refueling.jpg) | ![A stag crosses the road just as the steer-around prompt appears on the dashboard view.](docs/screenshots/deer-crossing.jpg) |
+
+The desk is a Blender render from the first chapter. The three views from the player's perspective were captured during the Pine Bend playtest in Unity.
 
 ## Play in the Unity Editor
 
